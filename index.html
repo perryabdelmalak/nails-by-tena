@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nails by Tena | Gel Nails, Prices & Booking</title>
+<meta name="description" content="Gel nails, extensions and nail art by Tena. See prices, build your total, and book on WhatsApp.">
+<meta name="theme-color" content="#f6e7e2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============ THEME COLORS (edit here) ============ */
+:root{
+  --blush:#f6e7e2; --blush-deep:#ecc9c4; --nude:#faf4ef; --cream:#fffaf6;
+  --gold:#b8935a; --gold-soft:#e3cfa6; --ink:#3b2f2f; --muted:#8a7873;
+  --t0:#ecc9c4; --t1:#e3cfa6; --t2:#c98f8f;   /* tier colors */
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost',system-ui,sans-serif;
+  --radius:22px; --shadow:0 10px 30px rgba(184,147,90,.15);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-weight:300;color:var(--ink);background:var(--nude);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15}
+section{padding:64px 20px;max-width:960px;margin:0 auto}
+.eyebrow{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);text-align:center}
+h2{font-size:2.2rem;text-align:center;margin:6px 0 10px}
+.sub{text-align:center;color:var(--muted);max-width:480px;margin:0 auto 32px}
+.divider{width:60px;height:1px;background:var(--gold);margin:14px auto}
+
+/* ============ HERO ============ */
+.hero{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;
+  background:radial-gradient(circle at 20% 15%,#fff 0,transparent 40%),radial-gradient(circle at 85% 85%,var(--blush-deep) 0,transparent 45%),var(--blush);max-width:none}
+.hero h1{font-size:clamp(3rem,13vw,6rem);color:var(--ink)}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{margin:14px 0 30px;font-size:1.1rem;color:var(--muted);letter-spacing:.04em}
+.btn{display:inline-block;border:0;cursor:pointer;font:500 .9rem var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;
+  padding:16px 32px;border-radius:50px;color:#fff;background:linear-gradient(135deg,#c9a56a,#a8804a);box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(184,147,90,.35)}
+.btn:active{transform:scale(.97)}
+
+/* ============ CARDS & LISTS ============ */
+.tiers{display:grid;gap:18px}
+.tier{background:var(--cream);border-radius:var(--radius);padding:28px 24px;box-shadow:var(--shadow);border-top:5px solid var(--c);text-align:center}
+.tier small{letter-spacing:.25em;text-transform:uppercase;color:var(--gold);font-size:.7rem}
+.tier h3{font-size:1.7rem;margin:6px 0}
+.tier .styles{color:var(--muted);font-size:.9rem;min-height:3em}
+.tier .price{font-family:var(--serif);font-size:2.4rem;margin-top:12px}
+.tier .per{color:var(--gold);font-weight:400}
+.group{background:var(--cream);border-radius:var(--radius);padding:26px 22px;box-shadow:var(--shadow);margin-bottom:18px}
+.group h3{font-size:1.6rem;margin-bottom:8px}
+.group h3::after{content:"";display:block;width:36px;height:1px;background:var(--gold);margin-top:8px}
+.row{display:flex;align-items:baseline;gap:8px;padding:10px 0;border-bottom:1px dotted var(--gold-soft)}
+.row:last-child{border:0}
+.row .dots{flex:1}
+.row b{font-weight:500;white-space:nowrap}
+.note{font-size:.8rem;color:var(--muted);text-align:center;margin-top:8px}
+@media(min-width:720px){.tiers{grid-template-columns:repeat(3,1fr)}}
+
+/* ============ CALCULATOR ============ */
+.calc{background:linear-gradient(160deg,var(--cream),var(--blush));border-radius:30px;padding:28px 20px;box-shadow:var(--shadow)}
+.tabs{display:flex;background:#fff;border-radius:50px;padding:4px;max-width:360px;margin:0 auto 22px}
+.tabs button{flex:1;border:0;background:none;padding:11px;border-radius:50px;font:400 .85rem var(--sans);color:var(--muted);cursor:pointer;transition:.3s}
+.tabs button.on{background:var(--gold);color:#fff}
+.hands{display:flex;justify-content:center;gap:7px;margin:6px 0 22px}
+.nail{width:26px;height:38px;border-radius:13px 13px 8px 8px;background:#fff;border:1.5px dashed var(--gold-soft);transition:background .4s,transform .4s,border .4s}
+.nail.f{border:1.5px solid transparent;transform:translateY(-4px) scale(1.05);box-shadow:inset 0 5px 6px rgba(255,255,255,.55)}
+.pick{display:grid;gap:10px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:2px solid transparent;border-radius:16px;padding:14px 16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.25s;width:100%}
+.opt:hover{transform:translateY(-2px)}
+.opt.on{border-color:var(--gold);background:#fffaf0}
+.opt .n{font-family:var(--serif);font-size:1.2rem}
+.opt .d{font-size:.78rem;color:var(--muted)}
+.opt .p{color:var(--gold);font-weight:500;white-space:nowrap}
+.step{display:flex;align-items:center;gap:12px}
+.step button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--gold);background:#fff;color:var(--gold);font-size:1.2rem;cursor:pointer;transition:.2s}
+.step button:active{transform:scale(.88)}
+.step button:disabled{opacity:.3;cursor:not-allowed}
+.step span{min-width:18px;text-align:center;font-weight:500}
+.sect{font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin:24px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--gold-soft);background:#fff;border-radius:50px;padding:9px 14px;font:300 .82rem var(--sans);color:var(--ink);cursor:pointer;transition:.25s}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#fff;transform:scale(1.04)}
+.total{margin-top:26px;background:var(--ink);color:#fff;border-radius:22px;padding:22px;text-align:center}
+.total small{letter-spacing:.25em;text-transform:uppercase;font-size:.7rem;color:var(--gold-soft)}
+.total .amt{font-family:var(--serif);font-size:3rem;color:var(--gold-soft)}
+.total ul{list-style:none;font-size:.85rem;opacity:.85;margin:6px 0 16px}
+.total .btn{width:100%}
+.total .btn[disabled]{opacity:.45;pointer-events:none}
+.pop{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.07)}}
+
+/* ============ FAQ ============ */
+details{background:var(--cream);border-radius:18px;padding:18px 20px;margin-bottom:12px;box-shadow:var(--shadow)}
+summary{cursor:pointer;font-family:var(--serif);font-size:1.2rem;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--gold);font-size:1.4rem;transition:.3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:10px;color:var(--muted)}
+footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.85rem;background:var(--blush)}
+footer .f{font-family:var(--serif);font-size:1.5rem;color:var(--ink)}
+
+/* ============ SCROLL ANIMATION ============ */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eyebrow">Gel · Extensions · Nail Art</div>
+  <h1>Nails <em>by</em> Tena</h1>
+  <p>Beautiful hands, effortlessly yours.</p>
+  <a class="btn" id="heroBook" href="#" target="_blank" rel="noopener">Book on WhatsApp</a>
+</header>
+
+<section id="prices">
+  <div class="eyebrow">Price List</div>
+  <h2>Design Gel Art</h2>
+  <div class="divider"></div>
+  <p class="sub">Choose a full set or add art to just the nails you love.</p>
+  <div class="tiers" id="tierCards"></div>
+
+  <h2 style="margin-top:56px">Services</h2>
+  <div class="divider"></div>
+  <div id="lists" style="margin-top:24px"></div>
+</section>
+
+<section id="calculator">
+  <div class="eyebrow">Build Your Look</div>
+  <h2>Price Calculator</h2>
+  <div class="divider"></div>
+  <p class="sub">Pick your design, add a service, and watch your total update live.</p>
+
+  <div class="calc">
+    <div class="tabs">
+      <button id="tabSet" class="on">Full Set</button>
+      <button id="tabMix">Mix & Match</button>
+    </div>
+    <div class="hands" id="hands"></div>
+    <div class="pick" id="pick"></div>
+    <div class="sect">Add a service (optional)</div>
+    <div class="chips" id="addons"></div>
+    <div class="total">
+      <small>Your estimate</small>
+      <div class="amt" id="amt">E£0</div>
+      <ul id="summary"></ul>
+      <a class="btn" id="bookBtn" href="#" target="_blank" rel="noopener">Book this on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="eyebrow">Good to know</div>
+  <h2>FAQ</h2>
+  <div class="divider"></div>
+  <div style="margin-top:28px">
+    <details><summary>How long does it last?</summary><p>It depends on the service. Gel polish, peel off gel and extensions each wear differently, so message me and I'll advise what suits your lifestyle.</p></details>
+    <details><summary>How do I book?</summary><p>Send me a DM on Instagram or message me on WhatsApp. Use the calculator above and the button will send me your selection directly.</p></details>
+    <details><summary>Do I need to pay a deposit?</summary><p>No deposit required.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="f">Nails by Tena</div>
+  <p>Book on WhatsApp · +20 106 436 8080</p>
+</footer>
+
+<script>
+/* =====================================================================
+   EDIT PRICES HERE. Everything on the page (price list, calculator,
+   WhatsApp message) reads from these lists. Prices are in EGP.
+   ===================================================================== */
+const WHATSAPP = "201064368080";   // number with country code, no + or spaces
+
+// Design tiers: full = full set price, per = price per nail
+const TIERS = [
+  { name:"Classic Finishes", label:"Tier 1", styles:"Chrome, Cat-eye, Ombré, Glitter, Foil",                  full:200, per:25, color:"var(--t0)" },
+  { name:"French & Aurora",  label:"Tier 2", styles:"Classic/Special French, Aurora, Vitrage",               full:250, per:35, color:"var(--t1)" },
+  { name:"Custom Art & 3D",  label:"Tier 3", styles:"Hand-painted Art, Swarovski/Gems, Multi-Design",         full:300, per:50, color:"var(--t2)" }
+];
+
+// [name, price]
+const PRESS_ON = [
+  ["Plain Color", 400], ["1 Nail", 60], ["Clean & Refresh", 200]
+];
+const GEL = [
+  ["Gel Polish (One Plain Color)", 600],
+  ["Peel Off Gel (One Plain Color)", 500],
+  ["Gel Extension", 950],
+  ["1 Nail Extension", 100],
+  ["Gel Refill (includes 2 broken nails)", 750],
+  ["Removal (Tena client, +pedicure)", 350],
+  ["Removal (other salons, +pedicure)", 400]
+];
+const EXTRA = [   // products for sale (not in calculator)
+  ["Cuticle Pusher", 10], ["Nail Buffer", 10], ["Nail File", 10],
+  ["Double Sided Nail Glue", 25], ["Liquid Glue", 60], ["UV Lamp", 230],
+  ["Nail Remover Liquid", 175], ["Thermal Double Face", 75], ["Semi-Solid Glue", 200]
+];
+const NAILS_PER_SET = 10;   // nails in a full set
+/* ================== end of editable section ================== */
+
+const $ = id => document.getElementById(id);
+const money = n => "E£" + n.toLocaleString("en-US");
+
+/* ---------- Render the price list ---------- */
+$("tierCards").innerHTML = TIERS.map(t => `
+  <div class="tier rv" style="--c:${t.color}">
+    <small>${t.label}</small><h3>${t.name}</h3>
+    <p class="styles">${t.styles}</p>
+    <div class="price">${money(t.full)}</div><div class="per">full set</div>
+    <div class="per" style="margin-top:4px">or ${money(t.per)} / nail</div>
+  </div>`).join("");
+
+const group = (title, items, note="") => `
+  <div class="group rv"><h3>${title}</h3>
+  ${items.map(([n,p]) => `<div class="row"><span>${n}</span><span class="dots"></span><b>${money(p)}</b></div>`).join("")}
+  ${note ? `<p class="note">${note}</p>` : ""}</div>`;
+$("lists").innerHTML =
+  group("Press-on Nails", PRESS_ON) +
+  group("Gel Nail Services", GEL) +
+  group("Extra", EXTRA, "Products available for purchase.");
+
+/* ---------- Calculator state ---------- */
+let mode = "set", setTier = 0, mix = TIERS.map(() => 0);
+const addons = new Set();
+const ADDON_LIST = [...PRESS_ON.map(([n,p]) => ["Press-on: "+n, p]), ...GEL.map(([n,p]) => [n, p])];
+
+/* Mix cost: if all nails are the same tier, charge the cheaper full-set price */
+function mixCost(i){ return mix[i] >= NAILS_PER_SET ? TIERS[i].full : mix[i] * TIERS[i].per; }
+
+function build(){
+  // Hand of nails
+  $("hands").innerHTML = Array.from({length:NAILS_PER_SET}, () => '<div class="nail"></div>').join("");
+  // Addon chips
+  $("addons").innerHTML = ADDON_LIST.map(([n,p],i) =>
+    `<button class="chip" data-i="${i}">${n} · ${money(p)}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(c => c.onclick = () => {
+    const i = +c.dataset.i;
+    addons.has(i) ? addons.delete(i) : addons.add(i);
+    update();
+  });
+}
+
+function renderPick(){
+  if(mode === "set"){
+    $("pick").innerHTML = TIERS.map((t,i) => `
+      <button class="opt ${i===setTier?'on':''}" data-t="${i}">
+        <div><div class="n">${t.label}: ${t.name}</div><div class="d">${t.styles}</div></div>
+        <div class="p">${money(t.full)}</div></button>`).join("");
+    document.querySelectorAll(".opt").forEach(b => b.onclick = () => { setTier = +b.dataset.t; update(); });
+  } else {
+    const used = mix.reduce((a,b) => a+b, 0);
+    $("pick").innerHTML = TIERS.map((t,i) => `
+      <div class="opt" style="cursor:default">
+        <div><div class="n">${t.label}: ${t.name}</div><div class="d">${money(t.per)} per nail</div></div>
+        <div class="step">
+          <button data-d="-1" data-t="${i}" ${mix[i]===0?'disabled':''}>−</button>
+          <span>${mix[i]}</span>
+          <button data-d="1" data-t="${i}" ${used>=NAILS_PER_SET?'disabled':''}>+</button>
+        </div></div>`).join("") +
+      `<p class="note">${used} of ${NAILS_PER_SET} nails chosen</p>`;
+    document.querySelectorAll(".step button").forEach(b => b.onclick = () => {
+      mix[+b.dataset.t] += +b.dataset.d; update();
+    });
+  }
+}
+
+function update(){
+  $("tabSet").classList.toggle("on", mode === "set");
+  $("tabMix").classList.toggle("on", mode === "mix");
+  renderPick();
+
+  // Paint the nails
+  const nails = [...document.querySelectorAll(".nail")];
+  let colors = [];
+  if(mode === "set") colors = Array(NAILS_PER_SET).fill(TIERS[setTier].color);
+  else mix.forEach((c,i) => { for(let k=0;k<c;k++) colors.push(TIERS[i].color); });
+  nails.forEach((n,i) => {
+    n.classList.toggle("f", !!colors[i]);
+    n.style.background = colors[i] || "";
+  });
+
+  // Build the lines and total
+  const lines = []; let total = 0;
+  if(mode === "set"){
+    const t = TIERS[setTier];
+    lines.push(`${t.label} ${t.name}, full set: ${money(t.full)}`); total += t.full;
+  } else {
+    mix.forEach((c,i) => { if(c){
+      const cost = mixCost(i); total += cost;
+      lines.push(`${TIERS[i].label} ${TIERS[i].name} x${c} nail${c>1?"s":""}: ${money(cost)}`);
+    }});
+  }
+  document.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", addons.has(+c.dataset.i)));
+  [...addons].sort((a,b)=>a-b).forEach(i => {
+    const [n,p] = ADDON_LIST[i]; total += p; lines.push(`${n}: ${money(p)}`);
+  });
+
+  $("summary").innerHTML = lines.map(l => `<li>${l}</li>`).join("") || "<li>Pick your nails to start ✨</li>";
+  const amt = $("amt"); amt.textContent = money(total);
+  amt.classList.remove("pop"); void amt.offsetWidth; amt.classList.add("pop");
+
+  // WhatsApp link with prefilled message
+  const btn = $("bookBtn");
+  if(lines.length){
+    const msg = `Hi Tena! I'd like to book 💅\n\n${lines.map(l => "• "+l).join("\n")}\n\nEstimated total: ${money(total)}\n\nWhen are you available?`;
+    btn.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    btn.removeAttribute("disabled");
+  } else { btn.href = "#"; btn.setAttribute("disabled", ""); }
+}
+
+$("tabSet").onclick = () => { mode = "set"; update(); };
+$("tabMix").onclick = () => { mode = "mix"; update(); };
+$("heroBook").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hi Tena! I'd like to book an appointment 💅")}`;
+
+build(); update();
+
+/* ---------- Reveal on scroll ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll(".rv, section > .eyebrow, section > h2").forEach(el => { el.classList.add("rv"); io.observe(el); });
+</script>
+</body>
+</html>
