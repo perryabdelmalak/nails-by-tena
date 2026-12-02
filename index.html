@@ -327,7 +327,7 @@ function renderPick(){
       <button class="opt ${i===setTier?'on':''}" data-t="${i}">
         <div><div class="n">${t.label}: ${t.name}</div><div class="d">${t.styles}</div></div>
         <div class="p">${money(t.full)}</div></button>`).join("");
-    document.querySelectorAll(".opt").forEach(b => b.onclick = () => { setTier = +b.dataset.t; update(); });
+    document.querySelectorAll("#pick .opt").forEach(b => b.onclick = () => { setTier = +b.dataset.t; update(); });
   } else {
     const used = mix.reduce((a,b) => a+b, 0);
     $("pick").innerHTML = TIERS.map((t,i) => `
@@ -339,7 +339,7 @@ function renderPick(){
           <button data-d="1" data-t="${i}" ${used>=NAILS_PER_SET?'disabled':''}>+</button>
         </div></div>`).join("") +
       `<p class="note">${used} of ${NAILS_PER_SET} nails chosen</p>`;
-    document.querySelectorAll(".step button").forEach(b => b.onclick = () => {
+    document.querySelectorAll("#pick .step button").forEach(b => b.onclick = () => {
       mix[+b.dataset.t] += +b.dataset.d; update();
     });
   }
