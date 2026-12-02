@@ -126,6 +126,35 @@ h2 em,h3 em{font-style:italic}
 .pop{animation:pop .4s}
 @keyframes pop{50%{transform:scale(1.08)}}
 
+/* ============ OFFER / EXTRA SECTIONS ============ */
+.offer{background:linear-gradient(180deg,var(--black),var(--mountain));color:var(--white);max-width:none}
+.offer .in{max-width:900px;margin:0 auto;text-align:center}
+.offer .eyebrow{color:var(--bone)}
+.offer .rule{background:var(--bone)}
+.offer p{color:var(--arctic)}
+.offer .tag{display:inline-block;border:1px solid var(--bone);color:var(--bone);padding:6px 16px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;margin:14px 0}
+.envs{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:30px 0 22px}
+.env{width:110px;height:76px;background:var(--bone);position:relative;box-shadow:0 12px 26px rgba(0,0,0,.35);transition:transform .3s}
+.env:hover{transform:translateY(-6px) rotate(-2deg)}
+.env::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom right,transparent 49%,rgba(17,18,13,.18) 50%) , linear-gradient(to bottom left,transparent 49%,rgba(17,18,13,.18) 50%);background-size:100% 55%;background-repeat:no-repeat}
+.env::after{content:"\2726";position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);color:var(--black);font-size:1.3rem}
+.offer ul{list-style:none;max-width:520px;margin:18px auto 0;text-align:left}
+.offer li{padding:6px 0 6px 22px;position:relative;color:var(--arctic);font-size:.95rem}
+.offer li::before{content:"\2726";position:absolute;left:0;color:var(--bone);font-size:.8rem;top:9px}
+.unlock{margin-top:14px;padding:12px;border:1px dashed var(--olive);color:var(--olive);font-size:.88rem;text-transform:none}
+.unlock.on{border:1px solid var(--olive);background:rgba(216,207,188,.3);color:var(--black)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:26px}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.reel video{width:100%;max-width:360px;display:block;margin:26px auto 0}
+.rev{background:#fff;border:1px solid var(--bone);padding:22px;margin-bottom:14px;text-align:center}
+.rev p{font-family:var(--serif);font-style:italic;font-size:1.1rem}
+.rev span{display:block;margin-top:8px;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--olive)}
+.info{text-align:center}
+.info p{color:var(--muted)}
+.tips{list-style:none;max-width:560px;margin:0 auto}
+.tips li{background:#fff;border:1px solid var(--bone);padding:14px 18px;margin-bottom:10px}
+.chips.two{margin-top:6px}
+
 /* ============ FAQ ============ */
 details{background:#fff;padding:20px 24px;margin-bottom:14px;border:1px solid var(--bone)}
 summary{cursor:pointer;font-family:var(--serif);font-size:1.2rem;list-style:none;display:flex;justify-content:space-between;align-items:center}
@@ -154,6 +183,20 @@ footer .f{font-family:var(--serif);font-size:1.9rem;color:var(--bone);margin-bot
   <div class="socials" id="heroSocials"></div>
 </header>
 
+<div class="offer" id="offerWrap" style="display:none">
+<section class="offer" id="offer">
+  <div class="in">
+    <div class="eyebrow rv" id="offerMonth"></div>
+    <h2 class="rv" id="offerTitle"></h2>
+    <div class="rule"></div>
+    <div class="tag" id="offerValid"></div>
+    <p id="offerText"></p>
+    <div class="envs" id="envs"></div>
+    <ul id="offerPoints"></ul>
+  </div>
+</section>
+</div>
+
 <section id="prices">
   <h2 class="rv">Services</h2>
   <div class="rule"></div>
@@ -173,7 +216,7 @@ footer .f{font-family:var(--serif);font-size:1.9rem;color:var(--bone);margin-bot
   <div class="eyebrow rv">Build Your Look</div>
   <h2 class="rv">Price Calculator</h2>
   <div class="rule"></div>
-  <p class="sub">Pick your design, add a service, and watch your total update live.</p>
+  <p class="sub">Pick your design, add a service, and watch your total update live. Final price may change with nail length.</p>
 
   <div class="calc">
     <div class="tabs">
@@ -189,6 +232,15 @@ footer .f{font-family:var(--serif);font-size:1.9rem;color:var(--bone);margin-bot
         <div class="step"><button id="brkMinus" aria-label="Fewer broken nails">&minus;</button><span id="brkN">0</span><button id="brkPlus" aria-label="More broken nails">+</button></div>
       </div>
     </div>
+    <div class="sect">Are you a new client?</div>
+    <div class="chips two">
+      <button class="chip" id="cliReturn">Returning client</button>
+      <button class="chip" id="cliNew">New client</button>
+    </div>
+    <div id="otherBox" style="display:none">
+      <p class="note" style="margin-top:14px">New clients with nails from another salon pay for removal as well.</p>
+      <div class="chips two" style="margin-top:10px"><button class="chip" id="otherSalon">I have nails on from another salon</button></div>
+    </div>
     <div class="sect">Nail art (optional)</div>
     <div class="hands" id="hands"></div>
     <div class="pick" id="pick"></div>
@@ -198,11 +250,24 @@ footer .f{font-family:var(--serif);font-size:1.9rem;color:var(--bone);margin-bot
       <small>Your estimate</small>
       <div class="amt" id="amt">E£0</div>
       <ul id="summary"></ul>
+      <div class="unlock" id="unlock"></div>
+      <div style="height:18px"></div>
       <a class="btn" id="bookBtn" href="#" target="_blank" rel="noopener">Book this on WhatsApp</a>
     </div>
   </div>
 </section>
 </div>
+
+<section id="reelSec" style="display:none"><div class="eyebrow rv">Watch</div><h2 class="rv">Our Work</h2><div class="rule"></div><div class="reel" id="reel"></div></section>
+<section id="gallerySec" style="display:none"><div class="eyebrow rv">Gallery</div><h2 class="rv">Recent Sets</h2><div class="rule"></div><div class="gal" id="gallery"></div></section>
+<section id="reviewsSec" style="display:none"><div class="eyebrow rv">Love Notes</div><h2 class="rv">Reviews</h2><div class="rule"></div><div id="reviews" style="margin-top:28px"></div></section>
+<section id="infoSec" style="display:none"><div class="eyebrow rv">Visit</div><h2 class="rv">Hours &amp; Location</h2><div class="rule"></div><div class="info" id="info"></div></section>
+<section id="aftercare">
+  <div class="eyebrow rv">Take Care</div>
+  <h2 class="rv">Aftercare</h2>
+  <div class="rule"></div>
+  <ul class="tips" id="tips"></ul>
+</section>
 
 <section id="faq">
   <div class="eyebrow rv">Good to know</div>
@@ -246,20 +311,51 @@ const SOCIALS = [
   ["TikTok", "https://www.tiktok.com/@nailsbytenaa"],
   ["Facebook", ""]
 ];
+const PRESS_ON_PREP = "Includes the press-on prep package: pusher, file, buffer and double sided nail glue (not thermal).";
 // Required service choice: [name, price]
 const SERVICES = [
   ["Gel Extension", 950],
   ["Gel Refill", 750],
   ["Peel Off Gel", 500],
   ["Gel Polish", 600],
-  ["Press-on", 400]
+  ["Press-on", 400, PRESS_ON_PREP]
+];
+const REMOVAL_OTHER = 400;     // removal price for nails done at another salon (new clients)
+const OFFER_MIN = 750;         // orders at or above this unlock an envelope
+/* ---- MONTHLY OFFER: change this block every month. Set OFFER = null to hide it. ---- */
+const OFFER = {
+  month: "December 2026",
+  title: "New Year & Christmas",
+  valid: "Gifts valid until 10 Feb 2027",
+  text: "Spend E£750 or more on a service and pick an envelope. Each envelope is a gift card with a discount or a free design (not a free set). Some are gifts you can pass on to a friend.",
+  points: [
+    "Orders of E£750 or more get to pick an envelope",
+    "Gifts: discounts or a free design, not a free set",
+    "Some gifts can be given to a friend or kept for yourself",
+    "One use only, valid until 10 Feb 2027"
+  ],
+  envelopes: 4
+};
+/* ---- Optional sections: fill in and they appear, leave empty to hide ---- */
+const REEL_URL = "";            // link to a video file (.mp4), e.g. "reel.mp4"
+const GALLERY = [];             // image links, e.g. ["img/set1.jpg","img/set2.jpg"]
+const REVIEWS = [];             // [["Great set!","Name"]]
+const HOURS = "";               // e.g. "Sat to Thu, 11am to 8pm"
+const LOCATION = "";            // address text
+const MAP_LINK = "";            // Google Maps link
+const AFTERCARE = [
+  "Avoid soaking your hands in hot water for long for the first 24 hours.",
+  "Use cuticle oil daily to keep your nails and skin healthy.",
+  "Do not pick or peel your gel. Book a proper removal instead.",
+  "Wear gloves for cleaning and dishes.",
+  "Do not use your nails as tools, like opening cans or scratching stickers."
 ];
 const REFILL_INCLUDED = 2;     // broken nails included in a refill
 const EXTRA_BROKEN = 100;      // EGP per broken nail beyond the included ones
 
 // [name, price]
 const PRESS_ON = [
-  ["Plain Color", 400], ["1 Nail", 60], ["Clean & Refresh", 200]
+  ["Plain Color (includes prep package)", 400], ["1 Nail", 60], ["Clean & Refresh", 200]
 ];
 const GEL = [
   ["Gel Polish (One Plain Color)", 600],
@@ -297,15 +393,15 @@ const group = (title, items, note="") => `
   ${note ? `<p class="note">${note}</p>` : ""}</div>`;
 $("lists").innerHTML =
   group("Gel Nail Services", GEL) +
-  group("Press-on Nails", PRESS_ON);
+  group("Press-on Nails", PRESS_ON, PRESS_ON_PREP);
 $("lists2").innerHTML = group("Extra", EXTRA, "Products available for purchase.");
 
 /* ---------- Calculator state ---------- */
 let mode = "set", setTier = -1, mix = TIERS.map(() => 0);
 const addons = new Set();
 const MAIN_NAMES = ["Gel Polish (One Plain Color)","Peel Off Gel (One Plain Color)","Gel Extension","Gel Refill (includes 2 broken nails)"];
-const ADDON_LIST = [...PRESS_ON.filter(([n]) => n !== "Plain Color").map(([n,p]) => ["Press-on: "+n, p]), ...GEL.filter(([n]) => !MAIN_NAMES.includes(n))];
-let service = -1, broken = 0;
+const ADDON_LIST = [...PRESS_ON.filter(([n]) => !n.startsWith("Plain Color")).map(([n,p]) => ["Press-on: "+n, p]), ...GEL.filter(([n]) => !MAIN_NAMES.includes(n))];
+let service = -1, broken = 0, newClient = false, otherSalon = false;
 
 /* Mix cost: if all nails are the same tier, charge the cheaper full-set price */
 function mixCost(i){ return mix[i] >= NAILS_PER_SET ? TIERS[i].full : mix[i] * TIERS[i].per; }
@@ -314,7 +410,7 @@ function build(){
   $("hands").innerHTML = Array.from({length:NAILS_PER_SET}, () => '<div class="nail"></div>').join("");
   $("addons").innerHTML = ADDON_LIST.map(([n,p],i) =>
     `<button class="chip" data-i="${i}">${n} · ${money(p)}</button>`).join("");
-  document.querySelectorAll(".chip").forEach(c => c.onclick = () => {
+  document.querySelectorAll("#addons .chip").forEach(c => c.onclick = () => {
     const i = +c.dataset.i;
     addons.has(i) ? addons.delete(i) : addons.add(i);
     update();
@@ -346,8 +442,8 @@ function renderPick(){
 }
 
 function renderServices(){
-  $("services").innerHTML = SERVICES.map(([n,p],i) => `
-    <button class="opt ${i===service?'on':''}" data-s="${i}"><div class="n">${n}</div><div class="p">${money(p)}</div></button>`).join("");
+  $("services").innerHTML = SERVICES.map(([n,p,d],i) => `
+    <button class="opt ${i===service?'on':''}" data-s="${i}"><div><div class="n">${n}</div>${d?`<div class="d">${d}</div>`:""}</div><div class="p">${money(p)}</div></button>`).join("");
   document.querySelectorAll("#services .opt").forEach(b => b.onclick = () => {
     service = +b.dataset.s; if(SERVICES[service][0] !== "Gel Refill") broken = 0; update();
   });
@@ -387,6 +483,8 @@ function update(){
       total += extra * EXTRA_BROKEN;
     }
   }
+  if(newClient && otherSalon){ lines.push(`New client, removal of nails from another salon: ${money(REMOVAL_OTHER)}`); total += REMOVAL_OTHER; }
+  else if(newClient){ lines.push("New client (no removal needed)"); }
   if(mode === "set"){
     if(setTier >= 0){ const t = TIERS[setTier];
       lines.push(`${t.label} ${t.name}, full set: ${money(t.full)}`); total += t.full; }
@@ -396,17 +494,26 @@ function update(){
       lines.push(`${TIERS[i].label} ${TIERS[i].name} x${c} nail${c>1?"s":""}: ${money(cost)}`);
     }});
   }
-  document.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", addons.has(+c.dataset.i)));
+  document.querySelectorAll("#addons .chip").forEach(c => c.classList.toggle("on", addons.has(+c.dataset.i)));
   [...addons].sort((a,b)=>a-b).forEach(i => {
     const [n,p] = ADDON_LIST[i]; total += p; lines.push(`${n}: ${money(p)}`);
   });
 
+  const un = $("unlock");
+  if(OFFER){ const ok = total >= OFFER_MIN;
+    un.style.display = ""; un.classList.toggle("on", ok);
+    un.textContent = ok ? `You unlocked an envelope! Pick one when you visit (${OFFER.valid.toLowerCase().replace('feb','Feb')}).` : `Spend ${money(OFFER_MIN)} or more to unlock a ${OFFER.title} envelope.`;
+    if(ok) lines.push(`Offer: I unlocked an envelope (${OFFER.title.replace('&','and')})`);
+  } else un.style.display = "none";
   $("summary").innerHTML = lines.map(l => `<li>${l}</li>`).join("") || "<li>Choose a service to start</li>";
   const amt = $("amt"); amt.textContent = money(total);
   amt.classList.remove("pop"); void amt.offsetWidth; amt.classList.add("pop");
 
   // WhatsApp link with prefilled message
   const btn = $("bookBtn");
+  $("cliReturn").classList.toggle("on", !newClient); $("cliNew").classList.toggle("on", newClient);
+  $("otherBox").style.display = newClient ? "" : "none";
+  $("otherSalon").classList.toggle("on", otherSalon);
   if(service >= 0){
     const msg = `Hi Tena! I'd like to book:\n\n${lines.map(l => "• "+l).join("\n")}\n\nEstimated total: ${money(total)}\n\nI understand cancellations need 24 hours notice (otherwise a E£200 fee applies on my next visit).\n\nWhen are you available?`;
     btn.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
@@ -414,6 +521,9 @@ function update(){
   } else { btn.href = "#"; btn.setAttribute("disabled", ""); }
 }
 
+$("cliReturn").onclick = () => { newClient = false; otherSalon = false; update(); };
+$("cliNew").onclick = () => { newClient = true; update(); };
+$("otherSalon").onclick = () => { otherSalon = !otherSalon; update(); };
 $("tabSet").onclick = () => { mode = "set"; update(); };
 $("tabMix").onclick = () => { mode = "mix"; update(); };
 $("heroBook").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hi Tena! I'd like to book an appointment.")}`;
@@ -421,6 +531,24 @@ $("heroBook").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hi Te
 const soc = SOCIALS.filter(([,u]) => u).map(([n,u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join("");
 $("heroSocials").innerHTML = soc; $("footSocials").innerHTML = soc;
 $("contacts").innerHTML = CONTACTS.map(c => `<a href="https://wa.me/${c.replace("+","")}" style="color:inherit" target="_blank" rel="noopener">${c.replace(/^\+20(\d{3})(\d{3})(\d{4})$/,"+20 $1 $2 $3")}</a>`).join(" · ");
+
+/* ---------- Monthly offer ---------- */
+if(OFFER){
+  $("offerWrap").style.display = "";
+  $("offerMonth").textContent = "This month: " + OFFER.month;
+  $("offerTitle").innerHTML = OFFER.title.replace("&","<em>&amp;</em>");
+  $("offerValid").textContent = OFFER.valid;
+  $("offerText").textContent = OFFER.text;
+  $("envs").innerHTML = Array.from({length:OFFER.envelopes}, () => '<div class="env"></div>').join("");
+  $("offerPoints").innerHTML = OFFER.points.map(p => `<li>${p}</li>`).join("");
+}
+/* ---------- Optional sections ---------- */
+if(REEL_URL){ $("reelSec").style.display = ""; $("reel").innerHTML = `<video src="${REEL_URL}" controls playsinline preload="metadata"></video>`; }
+if(GALLERY.length){ $("gallerySec").style.display = ""; $("gallery").innerHTML = GALLERY.map(u => `<img src="${u}" alt="Nails by Tena set" loading="lazy">`).join(""); }
+if(REVIEWS.length){ $("reviewsSec").style.display = ""; $("reviews").innerHTML = REVIEWS.map(([t,n]) => `<div class="rev rv"><p>&ldquo;${t}&rdquo;</p><span>${n}</span></div>`).join(""); }
+if(HOURS || LOCATION){ $("infoSec").style.display = "";
+  $("info").innerHTML = (HOURS ? `<p>${HOURS}</p>` : "") + (LOCATION ? `<p>${LOCATION}</p>` : "") + (MAP_LINK ? `<p><a href="${MAP_LINK}" target="_blank" rel="noopener" style="color:var(--olive)">Open in Maps</a></p>` : ""); }
+$("tips").innerHTML = AFTERCARE.map(t => `<li>${t}</li>`).join("");
 
 build(); update();
 
