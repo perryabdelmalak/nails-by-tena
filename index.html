@@ -147,6 +147,12 @@ h2 em,h3 em{font-style:italic}
 .gal img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
 .reel video{width:100%;max-width:360px;display:block;margin:26px auto 0}
 .gal div{aspect-ratio:3/4;background-repeat:no-repeat;background-color:var(--arctic)}
+.gal div{cursor:zoom-in}
+#lb{position:fixed;inset:0;background:rgba(9,9,15,.94);z-index:200;display:none;align-items:center;justify-content:center;padding:16px}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:92vh;object-fit:contain;display:block}
+#lb button{position:absolute;background:none;border:0;color:#fff;font-size:2.2rem;cursor:pointer;padding:12px;line-height:1}
+#lbx{top:6px;right:10px}#lbp{left:4px;top:50%}#lbn{right:4px;top:50%}
 .guide{margin-top:30px}
 .guide ol{margin:10px 0 0 18px;line-height:1.7}
 .igcard{text-align:center;margin-top:28px}
@@ -386,59 +392,59 @@ const OFFER = {
 /* ---- Optional sections: fill in and they appear, leave empty to hide ---- */
 const REEL_URL = "";            // link to a video file (.mp4), e.g. "reel.mp4"
 const GALLERY = [
-  ["178-sheet1.jpg",0,"Blue gel nails with hand-painted ocean waves and seagulls"],
-  ["178-sheet1.jpg",1,"Hot pink almond nails with gold-lined French tips"],
-  ["178-sheet1.jpg",2,"Pink French tips with 3D flowers and gold chains"],
-  ["178-sheet1.jpg",3,"Tena Nails press-on sets on branded cards"],
-  ["178-sheet1.jpg",4,"Black and gold chrome almond nails with glitter"],
-  ["178-sheet1.jpg",5,"Black matte and glossy stiletto nails with gold snake art"],
-  ["178-sheet1.jpg",6,"Pink chrome almond nails with a pearly shell shimmer"],
-  ["178-sheet1.jpg",7,"Soft champagne chrome short nails"],
-  ["178-sheet1.jpg",8,"Beach themed press-on set with 3D flowers and shells"],
-  ["178-sheet1.jpg",9,"Black and white almond nails with stars and a cat face"],
-  ["178-sheet1.jpg",10,"Black French tips and dotted nude nail art"],
-  ["178-sheet1.jpg",11,"Nails by Tena set 12"],
-  ["178-sheet1.jpg",12,"Nails by Tena set 13"],
-  ["178-sheet1.jpg",13,"Nails by Tena set 14"],
-  ["178-sheet1.jpg",14,"Nails by Tena set 15"],
-  ["178-sheet1.jpg",15,"Nails by Tena set 16"],
-  ["179-sheet2.jpg",0,"Nails by Tena set 17"],
-  ["179-sheet2.jpg",1,"Nails by Tena set 18"],
-  ["179-sheet2.jpg",2,"Nails by Tena set 19"],
-  ["179-sheet2.jpg",3,"Nails by Tena set 20"],
-  ["179-sheet2.jpg",4,"Nails by Tena set 21"],
-  ["179-sheet2.jpg",5,"Nails by Tena set 22"],
-  ["179-sheet2.jpg",6,"Nails by Tena set 23"],
-  ["179-sheet2.jpg",7,"Nails by Tena set 24"],
-  ["179-sheet2.jpg",8,"Nails by Tena set 25"],
-  ["179-sheet2.jpg",9,"Nails by Tena set 26"],
-  ["179-sheet2.jpg",10,"Nails by Tena set 27"],
-  ["179-sheet2.jpg",11,"Nails by Tena set 28"],
-  ["179-sheet2.jpg",12,"Nails by Tena set 29"],
-  ["179-sheet2.jpg",13,"Nails by Tena set 30"],
-  ["179-sheet2.jpg",14,"Nails by Tena set 31"],
-  ["179-sheet2.jpg",15,"Nails by Tena set 32"],
-  ["182-sheet3.jpg",0,"Nails by Tena set 33"],
-  ["182-sheet3.jpg",1,"Nails by Tena set 34"],
-  ["182-sheet3.jpg",2,"Nails by Tena set 35"],
-  ["182-sheet3.jpg",3,"Nails by Tena set 36"],
-  ["182-sheet3.jpg",4,"Nails by Tena set 37"],
-  ["182-sheet3.jpg",5,"Nails by Tena set 38"],
-  ["182-sheet3.jpg",6,"Nails by Tena set 39"],
-  ["182-sheet3.jpg",7,"Nails by Tena set 40"],
-  ["182-sheet3.jpg",8,"Nails by Tena set 41"],
-  ["182-sheet3.jpg",9,"Nails by Tena set 42"],
-  ["182-sheet3.jpg",10,"Nails by Tena set 43"],
-  ["182-sheet3.jpg",11,"Nails by Tena set 44"],
-  ["182-sheet3.jpg",12,"Nails by Tena set 45"],
-  ["182-sheet3.jpg",13,"Nails by Tena set 46"],
-  ["182-sheet3.jpg",14,"Nails by Tena set 47"],
-  ["182-sheet3.jpg",15,"Nails by Tena set 48"],
-  ["181-sheet4.jpg",0,"Nails by Tena set 49"],
-  ["181-sheet4.jpg",1,"Nails by Tena set 50"],
-  ["181-sheet4.jpg",2,"Nails by Tena set 51"],
-  ["181-sheet4.jpg",3,"Nails by Tena set 52"],
-  ["181-sheet4.jpg",4,"Nails by Tena set 53"]
+  ["178-sheet1.jpg",0,"Blue gel nails with hand-painted ocean waves and seagulls","3-g01.jpg"],
+  ["178-sheet1.jpg",1,"Hot pink almond nails with gold-lined French tips","4-g02.jpg"],
+  ["178-sheet1.jpg",2,"Pink French tips with 3D flowers and gold chains","9-g03.jpg"],
+  ["178-sheet1.jpg",3,"Tena Nails press-on sets on branded cards","6-g04.jpg"],
+  ["178-sheet1.jpg",4,"Black and gold chrome almond nails with glitter","7-g05.jpg"],
+  ["178-sheet1.jpg",5,"Black matte and glossy stiletto nails with gold snake art","8-g06.jpg"],
+  ["178-sheet1.jpg",6,"Pink chrome almond nails with a pearly shell shimmer","10-g07.jpg"],
+  ["178-sheet1.jpg",7,"Soft champagne chrome short nails","11-g08.jpg"],
+  ["178-sheet1.jpg",8,"Beach themed press-on set with 3D flowers and shells","12-g09.jpg"],
+  ["178-sheet1.jpg",9,"Black and white almond nails with stars and a cat face","19-g10.jpg"],
+  ["178-sheet1.jpg",10,"Black French tips and dotted nude nail art","15-g11.jpg"],
+  ["178-sheet1.jpg",11,"Nails by Tena set 12","20-g12.jpg"],
+  ["178-sheet1.jpg",12,"Nails by Tena set 13","21-g13.jpg"],
+  ["178-sheet1.jpg",13,"Nails by Tena set 14","18-g14.jpg"],
+  ["178-sheet1.jpg",14,"Nails by Tena set 15","23-g15.jpg"],
+  ["178-sheet1.jpg",15,"Nails by Tena set 16","24-g16.jpg"],
+  ["179-sheet2.jpg",0,"Nails by Tena set 17","25-g17.jpg"],
+  ["179-sheet2.jpg",1,"Nails by Tena set 18","26-g18.jpg"],
+  ["179-sheet2.jpg",2,"Nails by Tena set 19","28-g19.jpg"],
+  ["179-sheet2.jpg",3,"Nails by Tena set 20","29-g20.jpg"],
+  ["179-sheet2.jpg",4,"Nails by Tena set 21","30-g21.jpg"],
+  ["179-sheet2.jpg",5,"Nails by Tena set 22","32-g22.jpg"],
+  ["179-sheet2.jpg",6,"Nails by Tena set 23","34-g23.jpg"],
+  ["179-sheet2.jpg",7,"Nails by Tena set 24","35-g24.jpg"],
+  ["179-sheet2.jpg",8,"Nails by Tena set 25","38-g25.jpg"],
+  ["179-sheet2.jpg",9,"Nails by Tena set 26","39-g26.jpg"],
+  ["179-sheet2.jpg",10,"Nails by Tena set 27","41-g27.jpg"],
+  ["179-sheet2.jpg",11,"Nails by Tena set 28","42-g28.jpg"],
+  ["179-sheet2.jpg",12,"Nails by Tena set 29","43-g29.jpg"],
+  ["179-sheet2.jpg",13,"Nails by Tena set 30","45-g30.jpg"],
+  ["179-sheet2.jpg",14,"Nails by Tena set 31","46-g31.jpg"],
+  ["179-sheet2.jpg",15,"Nails by Tena set 32","48-g32.jpg"],
+  ["182-sheet3.jpg",0,"Nails by Tena set 33","49-g33.jpg"],
+  ["182-sheet3.jpg",1,"Nails by Tena set 34","50-g34.jpg"],
+  ["182-sheet3.jpg",2,"Nails by Tena set 35","52-g35.jpg"],
+  ["182-sheet3.jpg",3,"Nails by Tena set 36","53-g36.jpg"],
+  ["182-sheet3.jpg",4,"Nails by Tena set 37","55-g37.jpg"],
+  ["182-sheet3.jpg",5,"Nails by Tena set 38","56-g38.jpg"],
+  ["182-sheet3.jpg",6,"Nails by Tena set 39","57-g39.jpg"],
+  ["182-sheet3.jpg",7,"Nails by Tena set 40","58-g40.jpg"],
+  ["182-sheet3.jpg",8,"Nails by Tena set 41","60-g41.jpg"],
+  ["182-sheet3.jpg",9,"Nails by Tena set 42","61-g42.jpg"],
+  ["182-sheet3.jpg",10,"Nails by Tena set 43","65-g43.jpg"],
+  ["182-sheet3.jpg",11,"Nails by Tena set 44","64-g44.jpg"],
+  ["182-sheet3.jpg",12,"Nails by Tena set 45","67-g45.jpg"],
+  ["182-sheet3.jpg",13,"Nails by Tena set 46","69-g46.jpg"],
+  ["182-sheet3.jpg",14,"Nails by Tena set 47","70-g47.jpg"],
+  ["182-sheet3.jpg",15,"Nails by Tena set 48","72-g48.jpg"],
+  ["181-sheet4.jpg",0,"Nails by Tena set 49","73-g49.jpg"],
+  ["181-sheet4.jpg",1,"Nails by Tena set 50","77-g50.jpg"],
+  ["181-sheet4.jpg",2,"Nails by Tena set 51","78-g51.jpg"],
+  ["181-sheet4.jpg",3,"Nails by Tena set 52","79-g52.jpg"],
+  ["181-sheet4.jpg",4,"Nails by Tena set 53","81-g53.jpg"]
 ];  // [sprite sheet, tile 0-15 (4x4), alt text]             // image links, e.g. ["img/set1.jpg","img/set2.jpg"]
 const REVIEWS = [
  [
@@ -692,7 +698,7 @@ if(OFFER){
 }
 /* ---------- Optional sections ---------- */
 if(REEL_URL){ $("reelSec").style.display = ""; $("reel").innerHTML = `<video src="${REEL_URL}" controls playsinline preload="metadata"></video>`; }
-if(GALLERY.length){ $("gallerySec").style.display = ""; $("gallery").innerHTML = GALLERY.map(([f,k,a]) => `<div role="img" aria-label="${a}" style="background-image:url(${f});background-size:400% 400%;background-position:${(k%4)*100/3}% ${Math.floor(k/4)*100/3}%"></div>`).join(""); }
+if(GALLERY.length){ $("gallerySec").style.display = ""; $("gallery").innerHTML = GALLERY.map(([f,k,a,full],i) => `<div role="button" tabindex="0" data-i="${i}" aria-label="${a}" style="background-image:url(${f});background-size:400% 400%;background-position:${(k%4)*100/3}% ${Math.floor(k/4)*100/3}%"></div>`).join(""); }
 if(REVIEWS.length || REVIEW_FORM.url){ $("reviewsSec").style.display = "";
   const esc = x => String(x).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   $("reviews").innerHTML = REVIEWS.map(([t,n,r]) => `<div class="rev rv">${r?`<div class="stars" aria-label="${+r} out of 5 stars">${"★".repeat(+r)}${"☆".repeat(5-r)}</div>`:""}${esc(t).split("\n\n").map(x => `<p dir="auto">${x}</p>`).join("")}<span>${esc(n)}</span></div>`).join("");
@@ -731,6 +737,15 @@ build(); update();
 /* ---------- Reveal on scroll ---------- */
 const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
 document.querySelectorAll(".rv").forEach(el => io.observe(el));
+
+(function(){var lb=document.createElement("div");lb.id="lb";lb.innerHTML='<button id="lbx" aria-label="Close">&times;</button><button id="lbp" aria-label="Previous">&#8249;</button><img alt=""><button id="lbn" aria-label="Next">&#8250;</button>';document.body.appendChild(lb);var im=lb.querySelector("img"),cur=0;
+function show(i){cur=(i+GALLERY.length)%GALLERY.length;im.src=GALLERY[cur][3];im.alt=GALLERY[cur][2];lb.classList.add("on")}
+function hide(){lb.classList.remove("on");im.removeAttribute("src")}
+$("gallery").addEventListener("click",function(e){var d=e.target.closest("[data-i]");if(d)show(+d.dataset.i)});
+$("gallery").addEventListener("keydown",function(e){if(e.key==="Enter"){var d=e.target.closest("[data-i]");if(d)show(+d.dataset.i)}});
+lb.addEventListener("click",function(e){if(e.target.id==="lbp")show(cur-1);else if(e.target.id==="lbn")show(cur+1);else hide()});
+document.addEventListener("keydown",function(e){if(!lb.classList.contains("on"))return;if(e.key==="Escape")hide();if(e.key==="ArrowLeft")show(cur-1);if(e.key==="ArrowRight")show(cur+1)});
+})();
 </script>
 </body>
 </html>
