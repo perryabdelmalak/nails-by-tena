@@ -168,7 +168,8 @@ h2 em,h3 em{font-style:italic}
 .modal .row .btn.ghost{background:transparent;color:var(--black);border:1px solid var(--black)}
 .modal .msg{margin-top:12px;font-size:.9rem}
 .rev{background:#fff;border:1px solid var(--bone);padding:22px;margin-bottom:14px;text-align:center}
-.rev p{font-family:var(--serif);font-style:italic;font-size:1.1rem}
+.rev p+p{margin-top:16px}
+.rev p{white-space:pre-line;font-family:var(--serif);font-style:italic;font-size:1.1rem}
 .rev span{display:block;margin-top:8px;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--olive)}
 .info{text-align:center}
 .info p{color:var(--muted)}
@@ -439,7 +440,48 @@ const GALLERY = [
   ["181-sheet4.jpg",3,"Nails by Tena set 52"],
   ["181-sheet4.jpg",4,"Nails by Tena set 53"]
 ];  // [sprite sheet, tile 0-15 (4x4), alt text]             // image links, e.g. ["img/set1.jpg","img/set2.jpg"]
-const REVIEWS = [];             // approved only: [["Great set!","Name",5]]
+const REVIEWS = [
+ [
+  "شوفي بقي يا توتا بجد انت آكتر حد جميل ومريح فالدنيا دا بالنسبه للشخصيه\nأما بالنسبه للشغل بقي فأكتر حد صبووووووور ويستحمل الطلبات الغربيه \nوبما إن مافيش ضوافر كانت بتثبت في صوابعي فأنت الشخص الوحيد إللي عرف يخلي الچل يثبت شهر ونص بلا انهيار😁 بلا اهتزاز🤣 \nفعلا شابوه",
+  "Lydia Eweda"
+ ],
+ [
+  "Tina is genuinely one of the cleanest and most professional nail technicians I've come across. Her hygiene standards are exceptional, from her hands to every single material she uses. You can tell how much care and attention she puts into her work. The results are always beautiful, and the shine lasts! What makes her even more special is her honesty and integrity. Highly recommended! ❤️\n\nبقالي 11 سنة بعمل Gel، وجربت أماكن كتير حتى بره مصر، لكن أول مرة أشوف المستوى ده من النظافة والإتقان وجودة الخامات. شغل تحفة واللمعة بتفضل لحد ميعاد الـ Refill. والأهم الأمانة، لو مش محتاجة Refill بتقولك بكل صراحة. احترام ونظافة واحترافية في كل تفصيلة. ❤️",
+  "Christen Rafaat"
+ ],
+ [
+  "بجد ياجماعه شغل تينا حاجه تانيه انا اول مره رحت عندها قلت اجرب بس بصراحه من كثر شغلها الجميل بقيت إدمان كل ثلاث اسابيع لازم اروح اتقان ونظافه مفيش زيها ابدا وكمان آخر مره كنت عندها كانت مرهقه وتعبانه ومع ذلك شغلها رائع ومبدعه كالعاده تسلم ايدك ياتينا علي كل حاجة حلوه بتعمليها🥰🥰",
+  "Eman"
+ ],
+ [
+  "طبعا يا تينا أنا مهما قولت عن شغلك مش هوفي من جمال وإتقان وتعقيم وألوان متنوعة وديزينات تجنن أنت بجد فنانة وموهوبة ده كلام سنين قضيتها معاكي 😘💋🌹",
+  "Asmaa"
+ ],
+ [
+  "Hi tena wanna tell you that I have always had an amazing experience with u doing my nails and any other service I have always had amazing comments on my nails thank you soooo much",
+  "Shahenda"
+ ],
+ [
+  "Tena is the best nail artist I've ever met! She's very punctual and focuses on the details, knows how to create a design that fits your hand. She's so sweet and friendly❤️ the material is beyond perfect, very good quality. 100000% recommended!",
+  "Suzanna El-Manawaty"
+ ],
+ [
+  "Tina is the best nail artist in Egypt her work is so meticulous and she pays so much attention for details I really never dealt with any nail artist here who's work is so clean",
+  "Nagham Saleh"
+ ],
+ [
+  "صباح الفل حبيبتي \nياتينا أكيد  آنتي مش محتاجة ريڤيو خالص آنتي شغلك بيكلم عنك\nدا غير ذوقك ومحبتك  لشغلك بيخلي ايديكي يطلع احلي شغل\nوطبعا احلي خامات مفيش كلام \nبحبك❤️",
+  "Neven"
+ ],
+ [
+  "Thank uuuuu Tina bgad 3ala kol 7aga  \nI love your work so much begad,ever since I started coming to you, I never go anywhere else begad el ta3amol w el nadafa w kol haga tohfa ❤️❤️",
+  "Margaret"
+ ],
+ [
+  "والله ياريتني صورت ضوافري وانا لبسه الضوافر الي انتي عاملهم من سنه و زي ما هما بجد حبيبتي\n\nتسلم ايديكي بجد كل شغلك تحفه",
+  "Aya Elbanna"
+ ]
+];             // approved only: [["Great set!","Name",5]]
 /* Review form: posts to a Google Form whose answers land in a private Google Sheet */
 const REVIEW_FORM = { url:"", name:"", rating:"", comment:"" };  // url = .../formResponse, others = entry.123456
 const HOURS = "Winter: 9am to 6pm. Summer: 11am to 9pm.";               // e.g. "Sat to Thu, 11am to 8pm"
@@ -653,7 +695,7 @@ if(REEL_URL){ $("reelSec").style.display = ""; $("reel").innerHTML = `<video src
 if(GALLERY.length){ $("gallerySec").style.display = ""; $("gallery").innerHTML = GALLERY.map(([f,k,a]) => `<div role="img" aria-label="${a}" style="background-image:url(${f});background-size:400% 400%;background-position:${(k%4)*100/3}% ${Math.floor(k/4)*100/3}%"></div>`).join(""); }
 if(REVIEWS.length || REVIEW_FORM.url){ $("reviewsSec").style.display = "";
   const esc = x => String(x).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  $("reviews").innerHTML = REVIEWS.map(([t,n,r]) => `<div class="rev rv">${r?`<div class="stars" aria-label="${+r} out of 5 stars">${"★".repeat(+r)}${"☆".repeat(5-r)}</div>`:""}<p>&ldquo;${esc(t)}&rdquo;</p><span>${esc(n)}</span></div>`).join("");
+  $("reviews").innerHTML = REVIEWS.map(([t,n,r]) => `<div class="rev rv">${r?`<div class="stars" aria-label="${+r} out of 5 stars">${"★".repeat(+r)}${"☆".repeat(5-r)}</div>`:""}${esc(t).split("\n\n").map(x => `<p dir="auto">${x}</p>`).join("")}<span>${esc(n)}</span></div>`).join("");
   if(!REVIEW_FORM.url) $("revOpen").style.display = "none";
 }
 (function(){
