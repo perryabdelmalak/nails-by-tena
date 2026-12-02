@@ -50,6 +50,10 @@ h2 em,h3 em{font-style:italic}
 .hero h1{font-size:clamp(3.4rem,15vw,7.4rem);font-weight:400;margin:18px 0 6px;letter-spacing:-.01em;opacity:0;animation:rise 1.2s .45s forwards}
 .hero h1 em{color:var(--bone)}
 .hero p{margin:12px 0 40px;font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--arctic);opacity:0;animation:rise 1.2s .7s forwards}
+.socials{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.socials a{color:var(--bone);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(216,207,188,.4);padding-bottom:2px}
+.socials a:hover{color:var(--white)}
+.req{font-size:.72rem;color:var(--bone);letter-spacing:.1em}
 .hero .btn{opacity:0;animation:rise 1.2s .95s forwards}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
@@ -147,18 +151,21 @@ footer .f{font-family:var(--serif);font-size:1.9rem;color:var(--bone);margin-bot
   <h1>Nails <em>by</em> Tena</h1>
   <p>Where every nail is a work of art.</p>
   <a class="btn" id="heroBook" href="#" target="_blank" rel="noopener">Book on WhatsApp</a>
+  <div class="socials" id="heroSocials"></div>
 </header>
 
 <section id="prices">
-  <div class="eyebrow rv">The Collection</div>
+  <h2 class="rv">Services</h2>
+  <div class="rule"></div>
+  <div id="lists" style="margin-top:28px"></div>
+
+  <div class="eyebrow rv" style="margin-top:56px">The Collection</div>
   <h2 class="rv">Design Gel Art</h2>
   <div class="rule"></div>
   <p class="sub">Choose a full set or add art to just the nails you love.</p>
   <div class="tiers" id="tierCards"></div>
 
-  <h2 class="rv" style="margin-top:76px">Services</h2>
-  <div class="rule"></div>
-  <div id="lists" style="margin-top:28px"></div>
+  <div id="lists2" style="margin-top:56px"></div>
 </section>
 
 <div class="band">
@@ -173,9 +180,19 @@ footer .f{font-family:var(--serif);font-size:1.9rem;color:var(--bone);margin-bot
       <button id="tabSet" class="on">Full Set</button>
       <button id="tabMix">Mix &amp; Match</button>
     </div>
+    <div class="sect" style="margin-top:0">Choose your service (required)</div>
+    <div class="pick" id="services"></div>
+    <div id="brokenBox" style="display:none">
+      <div class="sect">Broken nails to repair</div>
+      <div class="opt" style="cursor:default">
+        <div><div class="n">Broken nails</div><div class="d" id="brokenNote"></div></div>
+        <div class="step"><button id="brkMinus" aria-label="Fewer broken nails">&minus;</button><span id="brkN">0</span><button id="brkPlus" aria-label="More broken nails">+</button></div>
+      </div>
+    </div>
+    <div class="sect">Nail art (optional)</div>
     <div class="hands" id="hands"></div>
     <div class="pick" id="pick"></div>
-    <div class="sect">Add a service (optional)</div>
+    <div class="sect">Add-ons (optional)</div>
     <div class="chips" id="addons"></div>
     <div class="total">
       <small>Your estimate</small>
@@ -193,14 +210,18 @@ footer .f{font-family:var(--serif);font-size:1.9rem;color:var(--bone);margin-bot
   <div class="rule"></div>
   <div style="margin-top:30px">
     <details><summary>How long does it last?</summary><p>It depends on the service. Gel polish, peel off gel and extensions each wear differently, so message me and I'll advise what suits your lifestyle.</p></details>
-    <details><summary>How do I book?</summary><p>Send me a DM on Instagram or message me on WhatsApp. Use the calculator above and the button will send me your selection directly.</p></details>
+    <details><summary>How do I book?</summary><p>Message me on WhatsApp (or send a DM on social media). Use the calculator above and the button will send me your selection directly.</p></details>
+    <details><summary>What do I have to choose?</summary><p>You must pick a service: gel extension, refill, peel off, gel polish or press-on. Nail art is optional and priced on top.</p></details>
+    <details><summary>What if I have broken nails?</summary><p>A refill includes 2 broken nails. Each broken nail after that is E£100.</p></details>
+    <details><summary>Cancellation policy</summary><p>Please let me know at least 24 hours before your appointment if you need to cancel. If you do not, a E£200 fee applies on your next visit.</p></details>
     <details><summary>Do I need to pay a deposit?</summary><p>No deposit required.</p></details>
   </div>
 </section>
 
 <footer>
   <div class="f">Nails by Tena</div>
-  <p>Book on WhatsApp · +20 106 436 8080</p>
+  <p>Book on WhatsApp · <span id="contacts"></span></p>
+  <div class="socials" id="footSocials"></div>
 </footer>
 
 <script>
@@ -208,7 +229,7 @@ footer .f{font-family:var(--serif);font-size:1.9rem;color:var(--bone);margin-bot
    EDIT PRICES HERE. Everything on the page (price list, calculator,
    WhatsApp message) reads from these lists. Prices are in EGP.
    ===================================================================== */
-const WHATSAPP = "201064368080";   // number with country code, no + or spaces
+const WHATSAPP = "201222872888";   // number with country code, no + or spaces
 
 // Design tiers: full = full set price, per = price per nail
 const TIERS = [
@@ -216,6 +237,25 @@ const TIERS = [
   { name:"French & Aurora",  label:"Tier 2", styles:"Classic/Special French, Aurora, Vitrage",           full:250, per:35, color:"var(--t1)" },
   { name:"Custom Art & 3D",  label:"Tier 3", styles:"Hand-painted Art, Swarovski/Gems, Multi-Design",     full:300, per:50, color:"var(--t2)" }
 ];
+
+// Other contact numbers shown in the footer
+const CONTACTS = ["+201222872888", "+201064368080", "+201060976067"];
+// Social links: fill in the full URL for each one and it appears on the page. Empty = hidden.
+const SOCIALS = [
+  ["Instagram", "https://www.instagram.com/nailsbytenaa"],
+  ["TikTok", "https://www.tiktok.com/@nailsbytenaa"],
+  ["Facebook", ""]
+];
+// Required service choice: [name, price]
+const SERVICES = [
+  ["Gel Extension", 950],
+  ["Gel Refill", 750],
+  ["Peel Off Gel", 500],
+  ["Gel Polish", 600],
+  ["Press-on", 400]
+];
+const REFILL_INCLUDED = 2;     // broken nails included in a refill
+const EXTRA_BROKEN = 100;      // EGP per broken nail beyond the included ones
 
 // [name, price]
 const PRESS_ON = [
@@ -256,14 +296,16 @@ const group = (title, items, note="") => `
   ${items.map(([n,p]) => `<div class="row"><span>${n}</span><span class="dots"></span><b>${money(p)}</b></div>`).join("")}
   ${note ? `<p class="note">${note}</p>` : ""}</div>`;
 $("lists").innerHTML =
-  group("Press-on Nails", PRESS_ON) +
   group("Gel Nail Services", GEL) +
-  group("Extra", EXTRA, "Products available for purchase.");
+  group("Press-on Nails", PRESS_ON);
+$("lists2").innerHTML = group("Extra", EXTRA, "Products available for purchase.");
 
 /* ---------- Calculator state ---------- */
-let mode = "set", setTier = 0, mix = TIERS.map(() => 0);
+let mode = "set", setTier = -1, mix = TIERS.map(() => 0);
 const addons = new Set();
-const ADDON_LIST = [...PRESS_ON.map(([n,p]) => ["Press-on: "+n, p]), ...GEL.map(([n,p]) => [n, p])];
+const MAIN_NAMES = ["Gel Polish (One Plain Color)","Peel Off Gel (One Plain Color)","Gel Extension","Gel Refill (includes 2 broken nails)"];
+const ADDON_LIST = [...PRESS_ON.filter(([n]) => n !== "Plain Color").map(([n,p]) => ["Press-on: "+n, p]), ...GEL.filter(([n]) => !MAIN_NAMES.includes(n))];
+let service = -1, broken = 0;
 
 /* Mix cost: if all nails are the same tier, charge the cheaper full-set price */
 function mixCost(i){ return mix[i] >= NAILS_PER_SET ? TIERS[i].full : mix[i] * TIERS[i].per; }
@@ -281,7 +323,7 @@ function build(){
 
 function renderPick(){
   if(mode === "set"){
-    $("pick").innerHTML = TIERS.map((t,i) => `
+    $("pick").innerHTML = `<button class="opt ${setTier===-1?'on':''}" data-t="-1"><div><div class="n">No nail art</div><div class="d">Plain color only</div></div><div class="p">E£0</div></button>` + TIERS.map((t,i) => `
       <button class="opt ${i===setTier?'on':''}" data-t="${i}">
         <div><div class="n">${t.label}: ${t.name}</div><div class="d">${t.styles}</div></div>
         <div class="p">${money(t.full)}</div></button>`).join("");
@@ -303,7 +345,24 @@ function renderPick(){
   }
 }
 
+function renderServices(){
+  $("services").innerHTML = SERVICES.map(([n,p],i) => `
+    <button class="opt ${i===service?'on':''}" data-s="${i}"><div class="n">${n}</div><div class="p">${money(p)}</div></button>`).join("");
+  document.querySelectorAll("#services .opt").forEach(b => b.onclick = () => {
+    service = +b.dataset.s; if(SERVICES[service][0] !== "Gel Refill") broken = 0; update();
+  });
+  const isRefill = service >= 0 && SERVICES[service][0] === "Gel Refill";
+  $("brokenBox").style.display = isRefill ? "" : "none";
+  $("brkN").textContent = broken;
+  $("brkMinus").disabled = broken === 0;
+  $("brkPlus").disabled = broken >= NAILS_PER_SET;
+  $("brokenNote").textContent = `${REFILL_INCLUDED} included, then ${money(EXTRA_BROKEN)} per extra broken nail`;
+}
+$("brkMinus").onclick = () => { if(broken > 0){ broken--; update(); } };
+$("brkPlus").onclick = () => { if(broken < NAILS_PER_SET){ broken++; update(); } };
+
 function update(){
+  renderServices();
   $("tabSet").classList.toggle("on", mode === "set");
   $("tabMix").classList.toggle("on", mode === "mix");
   renderPick();
@@ -311,7 +370,7 @@ function update(){
   // Paint the nails
   const nails = [...document.querySelectorAll(".nail")];
   let colors = [];
-  if(mode === "set") colors = Array(NAILS_PER_SET).fill(TIERS[setTier].color);
+  if(mode === "set") colors = setTier < 0 ? [] : Array(NAILS_PER_SET).fill(TIERS[setTier].color);
   else mix.forEach((c,i) => { for(let k=0;k<c;k++) colors.push(TIERS[i].color); });
   nails.forEach((n,i) => {
     n.classList.toggle("f", !!colors[i]);
@@ -320,9 +379,17 @@ function update(){
 
   // Build the lines and total
   const lines = []; let total = 0;
+  if(service >= 0){
+    const [sn,sp] = SERVICES[service]; lines.push(`Service: ${sn}: ${money(sp)}`); total += sp;
+    if(sn === "Gel Refill"){
+      const extra = Math.max(0, broken - REFILL_INCLUDED);
+      if(broken) lines.push(`Broken nails: ${broken} (${REFILL_INCLUDED} included)` + (extra ? `, ${extra} extra x ${money(EXTRA_BROKEN)}: ${money(extra*EXTRA_BROKEN)}` : ""));
+      total += extra * EXTRA_BROKEN;
+    }
+  }
   if(mode === "set"){
-    const t = TIERS[setTier];
-    lines.push(`${t.label} ${t.name}, full set: ${money(t.full)}`); total += t.full;
+    if(setTier >= 0){ const t = TIERS[setTier];
+      lines.push(`${t.label} ${t.name}, full set: ${money(t.full)}`); total += t.full; }
   } else {
     mix.forEach((c,i) => { if(c){
       const cost = mixCost(i); total += cost;
@@ -334,14 +401,14 @@ function update(){
     const [n,p] = ADDON_LIST[i]; total += p; lines.push(`${n}: ${money(p)}`);
   });
 
-  $("summary").innerHTML = lines.map(l => `<li>${l}</li>`).join("") || "<li>Pick your nails to start</li>";
+  $("summary").innerHTML = lines.map(l => `<li>${l}</li>`).join("") || "<li>Choose a service to start</li>";
   const amt = $("amt"); amt.textContent = money(total);
   amt.classList.remove("pop"); void amt.offsetWidth; amt.classList.add("pop");
 
   // WhatsApp link with prefilled message
   const btn = $("bookBtn");
-  if(lines.length){
-    const msg = `Hi Tena! I'd like to book 💅\n\n${lines.map(l => "• "+l).join("\n")}\n\nEstimated total: ${money(total)}\n\nWhen are you available?`;
+  if(service >= 0){
+    const msg = `Hi Tena! I'd like to book:\n\n${lines.map(l => "• "+l).join("\n")}\n\nEstimated total: ${money(total)}\n\nI understand cancellations need 24 hours notice (otherwise a E£200 fee applies on my next visit).\n\nWhen are you available?`;
     btn.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
     btn.removeAttribute("disabled");
   } else { btn.href = "#"; btn.setAttribute("disabled", ""); }
@@ -349,7 +416,11 @@ function update(){
 
 $("tabSet").onclick = () => { mode = "set"; update(); };
 $("tabMix").onclick = () => { mode = "mix"; update(); };
-$("heroBook").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hi Tena! I'd like to book an appointment 💅")}`;
+$("heroBook").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hi Tena! I'd like to book an appointment.")}`;
+
+const soc = SOCIALS.filter(([,u]) => u).map(([n,u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join("");
+$("heroSocials").innerHTML = soc; $("footSocials").innerHTML = soc;
+$("contacts").innerHTML = CONTACTS.map(c => `<a href="https://wa.me/${c.replace("+","")}" style="color:inherit" target="_blank" rel="noopener">${c.replace(/^\+20(\d{3})(\d{3})(\d{4})$/,"+20 $1 $2 $3")}</a>`).join(" · ");
 
 build(); update();
 
