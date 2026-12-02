@@ -238,7 +238,7 @@ footer .f{font-family:var(--serif);font-size:1.9rem;color:var(--bone);margin-bot
       <button class="chip" id="cliNew">New client</button>
     </div>
     <div id="otherBox" style="display:none">
-      <p class="note" style="margin-top:14px">New clients with nails from another salon pay for removal as well.</p>
+      <p class="note" style="margin-top:14px">New clients with nails from another salon pay E£200 extra for removal when booking a service. Removal is included for returning clients.</p>
       <div class="chips two" style="margin-top:10px"><button class="chip" id="otherSalon">I have nails on from another salon</button></div>
     </div>
     <div class="sect">Nail art (optional)</div>
@@ -318,9 +318,12 @@ const SERVICES = [
   ["Gel Refill", 750],
   ["Peel Off Gel", 500],
   ["Gel Polish", 600],
-  ["Press-on", 400, PRESS_ON_PREP]
+  ["Press-on", 400, PRESS_ON_PREP],
+  ["Removal Only", 350, "Returning client E£350, new client E£400. Removal is already included when you book any other service."]
 ];
-const REMOVAL_OTHER = 400;     // removal price for nails done at another salon (new clients)
+const REMOVAL_OTHER = 200;     // extra for new clients who remove nails from another salon and book a service
+const REMOVAL_ONLY_NEW = 400;  // removal only, new client
+const REMOVAL_ONLY_RET = 350;  // removal only, returning client
 const OFFER_MIN = 750;         // orders at or above this unlock an envelope
 /* ---- MONTHLY OFFER: change this block every month. Set OFFER = null to hide it. ---- */
 const OFFER = {
@@ -340,15 +343,16 @@ const OFFER = {
 const REEL_URL = "";            // link to a video file (.mp4), e.g. "reel.mp4"
 const GALLERY = [];             // image links, e.g. ["img/set1.jpg","img/set2.jpg"]
 const REVIEWS = [];             // [["Great set!","Name"]]
-const HOURS = "";               // e.g. "Sat to Thu, 11am to 8pm"
-const LOCATION = "";            // address text
-const MAP_LINK = "";            // Google Maps link
+const HOURS = "Winter: 9am to 6pm. Summer: 11am to 9pm.";               // e.g. "Sat to Thu, 11am to 8pm"
+const LOCATION = "New Cairo, Fifth Settlement, Mountain View Hyde Park";            // address text
+const MAP_LINK = "https://www.google.com/maps/search/?api=1&query=Mountain+View+Hyde+Park+Fifth+Settlement+New+Cairo";            // Google Maps link
 const AFTERCARE = [
   "Avoid soaking your hands in hot water for long for the first 24 hours.",
   "Use cuticle oil daily to keep your nails and skin healthy.",
   "Do not pick or peel your gel. Book a proper removal instead.",
   "Wear gloves for cleaning and dishes.",
-  "Do not use your nails as tools, like opening cans or scratching stickers."
+  "Do not use your nails as tools, like opening cans or scratching stickers.",
+  "Avoid chlorine, and wear gloves when your hands are near spices, because they can bleach or stain your nails."
 ];
 const REFILL_INCLUDED = 2;     // broken nails included in a refill
 const EXTRA_BROKEN = 100;      // EGP per broken nail beyond the included ones
@@ -363,8 +367,9 @@ const GEL = [
   ["Gel Extension", 950],
   ["1 Nail Extension", 100],
   ["Gel Refill (includes 2 broken nails)", 750],
-  ["Removal (Tena client, +pedicure)", 350],
-  ["Removal (other salons, +pedicure)", 400]
+  ["Removal Only (returning client)", 350],
+  ["Removal Only (new client)", 400],
+  ["New client with nails from another salon, removal with any service", 200]
 ];
 const EXTRA = [   // products for sale (not in calculator)
   ["Cuticle Pusher", 10], ["Nail Buffer", 10], ["Nail File", 10],
@@ -399,7 +404,7 @@ $("lists2").innerHTML = group("Extra", EXTRA, "Products available for purchase."
 /* ---------- Calculator state ---------- */
 let mode = "set", setTier = -1, mix = TIERS.map(() => 0);
 const addons = new Set();
-const MAIN_NAMES = ["Gel Polish (One Plain Color)","Peel Off Gel (One Plain Color)","Gel Extension","Gel Refill (includes 2 broken nails)"];
+const MAIN_NAMES = ["Removal Only (returning client)","Removal Only (new client)","New client with nails from another salon, removal with any service","Gel Polish (One Plain Color)","Peel Off Gel (One Plain Color)","Gel Extension","Gel Refill (includes 2 broken nails)"];
 const ADDON_LIST = [...PRESS_ON.filter(([n]) => !n.startsWith("Plain Color")).map(([n,p]) => ["Press-on: "+n, p]), ...GEL.filter(([n]) => !MAIN_NAMES.includes(n))];
 let service = -1, broken = 0, newClient = false, otherSalon = false;
 
@@ -476,15 +481,17 @@ function update(){
   // Build the lines and total
   const lines = []; let total = 0;
   if(service >= 0){
-    const [sn,sp] = SERVICES[service]; lines.push(`Service: ${sn}: ${money(sp)}`); total += sp;
+    let [sn,sp] = SERVICES[service]; if(sn === "Removal Only") sp = newClient ? REMOVAL_ONLY_NEW : REMOVAL_ONLY_RET;
+    lines.push(`Service: ${sn}${newClient ? " (new client)" : ""}: ${money(sp)}`); total += sp;
     if(sn === "Gel Refill"){
       const extra = Math.max(0, broken - REFILL_INCLUDED);
       if(broken) lines.push(`Broken nails: ${broken} (${REFILL_INCLUDED} included)` + (extra ? `, ${extra} extra x ${money(EXTRA_BROKEN)}: ${money(extra*EXTRA_BROKEN)}` : ""));
       total += extra * EXTRA_BROKEN;
     }
   }
-  if(newClient && otherSalon){ lines.push(`New client, removal of nails from another salon: ${money(REMOVAL_OTHER)}`); total += REMOVAL_OTHER; }
-  else if(newClient){ lines.push("New client (no removal needed)"); }
+  const removalOnly = service >= 0 && SERVICES[service][0] === "Removal Only";
+  if(newClient && otherSalon && !removalOnly){ lines.push(`New client, removing nails from another salon: +${money(REMOVAL_OTHER)}`); total += REMOVAL_OTHER; }
+  else if(newClient && !removalOnly){ lines.push("New client"); }
   if(mode === "set"){
     if(setTier >= 0){ const t = TIERS[setTier];
       lines.push(`${t.label} ${t.name}, full set: ${money(t.full)}`); total += t.full; }
@@ -512,7 +519,7 @@ function update(){
   // WhatsApp link with prefilled message
   const btn = $("bookBtn");
   $("cliReturn").classList.toggle("on", !newClient); $("cliNew").classList.toggle("on", newClient);
-  $("otherBox").style.display = newClient ? "" : "none";
+  $("otherBox").style.display = (newClient && !(service >= 0 && SERVICES[service][0] === "Removal Only")) ? "" : "none";
   $("otherSalon").classList.toggle("on", otherSalon);
   if(service >= 0){
     const msg = `Hi Tena! I'd like to book:\n\n${lines.map(l => "• "+l).join("\n")}\n\nEstimated total: ${money(total)}\n\nI understand cancellations need 24 hours notice (otherwise a E£200 fee applies on my next visit).\n\nWhen are you available?`;
@@ -558,3 +565,4 @@ document.querySelectorAll(".rv").forEach(el => io.observe(el));
 </script>
 </body>
 </html>
+
