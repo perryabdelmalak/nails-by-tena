@@ -438,7 +438,8 @@ const GALLERY = [
   ["181-sheet4.jpg",0,"Nails by Tena set 49","73-g49.jpg"],
   ["181-sheet4.jpg",1,"Nails by Tena set 50","77-g50.jpg"],
   ["181-sheet4.jpg",2,"Nails by Tena set 51","78-g51.jpg"],
-  ["181-sheet4.jpg",3,"Nails by Tena set 52","79-g52.jpg"]
+  ["181-sheet4.jpg",3,"Nails by Tena set 52","79-g52.jpg"],
+  ["",-1,"Silver cat-eye chrome almond nails","1-p01.jpg"]
 ];  // [sprite sheet, tile 0-15 (4x4), alt text]             // image links, e.g. ["img/set1.jpg","img/set2.jpg"]
 const REVIEWS = [
  [
@@ -692,7 +693,7 @@ if(OFFER){
 }
 /* ---------- Optional sections ---------- */
 if(REEL_URL){ $("reelSec").style.display = ""; $("reel").innerHTML = `<video src="${REEL_URL}" controls playsinline preload="metadata"></video>`; }
-if(GALLERY.length){ $("gallerySec").style.display = ""; $("gallery").innerHTML = GALLERY.map(([f,k,a,full],i) => `<div role="button" tabindex="0" data-i="${i}" aria-label="${a}" style="background-image:url(${f});background-size:400% 400%;background-position:${(k%4)*100/3}% ${Math.floor(k/4)*100/3}%"></div>`).join(""); }
+if(GALLERY.length){ $("gallerySec").style.display = ""; $("gallery").innerHTML = GALLERY.map(([f,k,a,full],i) => `<div role="button" tabindex="0" data-i="${i}" aria-label="${a}" style="${k<0 ? `background-image:url(${full});background-size:cover;background-position:center` : `background-image:url(${f});background-size:400% 400%;background-position:${(k%4)*100/3}% ${Math.floor(k/4)*100/3}%`}"></div>`).join(""); }
 if(REVIEWS.length || REVIEW_FORM.url){ $("reviewsSec").style.display = "";
   const esc = x => String(x).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   $("reviews").innerHTML = REVIEWS.map(([t,n,r]) => `<div class="rev rv">${r?`<div class="stars" aria-label="${+r} out of 5 stars">${"★".repeat(+r)}${"☆".repeat(5-r)}</div>`:""}${esc(t).split("\n\n").map(x => `<p dir="auto">${x}</p>`).join("")}<span>${esc(n)}</span></div>`).join("");
