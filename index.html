@@ -146,6 +146,27 @@ h2 em,h3 em{font-style:italic}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:26px}
 .gal img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
 .reel video{width:100%;max-width:360px;display:block;margin:26px auto 0}
+.gal div{aspect-ratio:3/4;background-repeat:no-repeat;background-color:var(--arctic)}
+.guide{margin-top:30px}
+.guide ol{margin:10px 0 0 18px;line-height:1.7}
+.igcard{text-align:center;margin-top:28px}
+.igcard p{margin-bottom:16px}
+.igcard .btn{background:var(--black);color:var(--white);margin:4px}
+.revbtn{margin-top:22px;background:var(--black);color:var(--white)}
+.stars{color:#b08a3e;letter-spacing:.15em;margin-bottom:6px}
+.modal{position:fixed;inset:0;background:rgba(9,15,21,.6);display:none;align-items:center;justify-content:center;z-index:200;padding:18px}
+.modal.on{display:flex}
+.modal form{background:var(--white);border:1px solid var(--bone);padding:26px;width:100%;max-width:420px;max-height:92vh;overflow:auto}
+.modal h3{font-family:var(--serif);margin:0 0 14px}
+.modal label{display:block;font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;margin:12px 0 6px;color:var(--olive)}
+.modal input[type=text],.modal textarea{width:100%;box-sizing:border-box;padding:11px;border:1px solid var(--bone);background:#fff;font:400 1rem var(--sans)}
+.starpick{display:flex;gap:6px}
+.starpick button{border:0;background:none;font-size:2rem;color:var(--arctic);cursor:pointer;padding:0 2px}
+.starpick button.on{color:#b08a3e}
+.modal .row{display:flex;gap:10px;margin-top:18px}
+.modal .row .btn{flex:1;background:var(--black);color:var(--white)}
+.modal .row .btn.ghost{background:transparent;color:var(--black);border:1px solid var(--black)}
+.modal .msg{margin-top:12px;font-size:.9rem}
 .rev{background:#fff;border:1px solid var(--bone);padding:22px;margin-bottom:14px;text-align:center}
 .rev p{font-family:var(--serif);font-style:italic;font-size:1.1rem}
 .rev span{display:block;margin-top:8px;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--olive)}
@@ -260,8 +281,26 @@ footer .f{font-family:var(--serif);font-size:1.9rem;color:var(--bone);margin-bot
 
 <section id="reelSec" style="display:none"><div class="eyebrow rv">Watch</div><h2 class="rv">Our Work</h2><div class="rule"></div><div class="reel" id="reel"></div></section>
 <section id="gallerySec" style="display:none"><div class="eyebrow rv">Gallery</div><h2 class="rv">Recent Sets</h2><div class="rule"></div><div class="gal" id="gallery"></div></section>
-<section id="reviewsSec" style="display:none"><div class="eyebrow rv">Love Notes</div><h2 class="rv">Reviews</h2><div class="rule"></div><div id="reviews" style="margin-top:28px"></div></section>
+<section id="reviewsSec" style="display:none"><div class="eyebrow rv">Love Notes</div><h2 class="rv">Reviews</h2><div class="rule"></div><div id="reviews" style="margin-top:28px"></div><div style="text-align:center"><button class="btn revbtn" id="revOpen" type="button">Leave a review</button></div></section>
+<div class="modal" id="revModal" role="dialog" aria-modal="true" aria-labelledby="revTitle"><form id="revForm">
+<h3 id="revTitle">Leave a review</h3>
+<label for="rvName">Your name</label><input type="text" id="rvName" maxlength="60" required>
+<label>Rating</label><div class="starpick" id="rvStars" role="group" aria-label="Star rating"></div>
+<label for="rvText">Your comment</label><textarea id="rvText" rows="4" maxlength="600" required></textarea>
+<div class="msg" id="rvMsg" role="status"></div>
+<div class="row"><button class="btn ghost" type="button" id="rvCancel">Close</button><button class="btn" type="submit" id="rvSend">Send</button></div>
+<p style="font-size:.78rem;color:var(--muted);margin-top:12px">Reviews appear on the page after we approve them.</p>
+</form></div>
 <section id="infoSec" style="display:none"><div class="eyebrow rv">Visit</div><h2 class="rv">Hours &amp; Location</h2><div class="rule"></div><div class="info" id="info"></div></section>
+<section id="guides"><div class="eyebrow rv">Press-on guide</div><h2 class="rv">How to Wear Press-ons</h2><div class="rule"></div>
+<div class="guide">
+<details><summary>1. Prep your nails</summary><ol><li>Wash and dry your hands well. No oil or lotion on the nails.</li><li>Push back your cuticles gently with the pusher.</li><li>Buff the shine off your nails with the buffer, then wipe them clean.</li><li>Pick the size that fits each nail edge to edge. Lay them out in order before you start.</li></ol></details>
+<details><summary>2. Put them on</summary><ol><li>Stick a double sided glue tab on your nail (or on the press-on).</li><li>Place the press-on near the cuticle and press from the cuticle to the tip.</li><li>Hold for 15 to 20 seconds, pressing the sides too.</li><li>Do one nail at a time. Avoid water for the first hour.</li></ol></details>
+<details><summary>3. Take them off</summary><ol><li>Soak your hands in warm soapy water for 10 to 15 minutes.</li><li>Lift an edge slowly. If it does not move, soak a little longer.</li><li>Never pull or peel hard, it can hurt your natural nail.</li><li>Clean off any glue left behind and use cuticle oil.</li></ol></details>
+<details><summary>Make them last longer</summary><ol><li>Wear gloves for cleaning and washing dishes.</li><li>Do not use your nails as tools.</li><li>Keep your set and use Clean &amp; Refresh to wear them again.</li></ol></details>
+</div></section>
+<section id="igSec"><div class="eyebrow rv">Follow</div><h2 class="rv">Instagram</h2><div class="rule"></div>
+<div class="igcard rv"><p>New sets and videos every week on <strong>@nailsbytenaa</strong>.</p><a class="btn" href="https://www.instagram.com/nailsbytenaa" target="_blank" rel="noopener">Follow on Instagram</a><a class="btn" href="https://www.tiktok.com/@nailsbytenaa" target="_blank" rel="noopener">TikTok</a></div></section>
 <section id="aftercare">
   <div class="eyebrow rv">Take Care</div>
   <h2 class="rv">Aftercare</h2>
@@ -280,6 +319,10 @@ footer .f{font-family:var(--serif);font-size:1.9rem;color:var(--bone);margin-bot
     <details><summary>What if I have broken nails?</summary><p>A refill includes 2 broken nails. Each broken nail after that is E£100.</p></details>
     <details><summary>Cancellation policy</summary><p>Please let me know at least 24 hours before your appointment if you need to cancel. If you do not, a E£200 fee applies on your next visit.</p></details>
     <details><summary>Do I need to pay a deposit?</summary><p>No deposit required.</p></details>
+    <details><summary>I'm allergic or my skin is sensitive. Can I still book?</summary><p>Tell me before your appointment. Some people react to gel products. If you have had a reaction before, ask me for a small patch test first. If your skin gets red, itchy or swollen after a set, remove it and speak to a doctor or pharmacist.</p></details>
+    <details><summary>My nails are sensitive or weak. What do you suggest?</summary><p>Message me a photo and we will pick the gentlest option for you, like a soft gel polish or a shorter set. I will not file more than needed.</p></details>
+    <details><summary>My nails do not grow naturally. Can I still get a set?</summary><p>Yes. Extensions or press-ons can give you length while your own nails grow. Send me a photo and I will tell you which option fits.</p></details>
+    <details><summary>I have a nail condition, an infection or a damaged nail. Can you work on it?</summary><p>I do nails for beauty, not as medical treatment. If you see pain, pus, swelling, a fungus or a nail that is lifting, please see a doctor first. I can do your nails once it is cleared. For small cracks or breaks, send me a photo and I will advise.</p></details>
   </div>
 </section>
 
@@ -341,8 +384,64 @@ const OFFER = {
 };
 /* ---- Optional sections: fill in and they appear, leave empty to hide ---- */
 const REEL_URL = "";            // link to a video file (.mp4), e.g. "reel.mp4"
-const GALLERY = [];             // image links, e.g. ["img/set1.jpg","img/set2.jpg"]
-const REVIEWS = [];             // [["Great set!","Name"]]
+const GALLERY = [
+  ["178-sheet1.jpg",0,"Blue gel nails with hand-painted ocean waves and seagulls"],
+  ["178-sheet1.jpg",1,"Hot pink almond nails with gold-lined French tips"],
+  ["178-sheet1.jpg",2,"Pink French tips with 3D flowers and gold chains"],
+  ["178-sheet1.jpg",3,"Tena Nails press-on sets on branded cards"],
+  ["178-sheet1.jpg",4,"Black and gold chrome almond nails with glitter"],
+  ["178-sheet1.jpg",5,"Black matte and glossy stiletto nails with gold snake art"],
+  ["178-sheet1.jpg",6,"Pink chrome almond nails with a pearly shell shimmer"],
+  ["178-sheet1.jpg",7,"Soft champagne chrome short nails"],
+  ["178-sheet1.jpg",8,"Beach themed press-on set with 3D flowers and shells"],
+  ["178-sheet1.jpg",9,"Black and white almond nails with stars and a cat face"],
+  ["178-sheet1.jpg",10,"Black French tips and dotted nude nail art"],
+  ["178-sheet1.jpg",11,"Nails by Tena set 12"],
+  ["178-sheet1.jpg",12,"Nails by Tena set 13"],
+  ["178-sheet1.jpg",13,"Nails by Tena set 14"],
+  ["178-sheet1.jpg",14,"Nails by Tena set 15"],
+  ["178-sheet1.jpg",15,"Nails by Tena set 16"],
+  ["179-sheet2.jpg",0,"Nails by Tena set 17"],
+  ["179-sheet2.jpg",1,"Nails by Tena set 18"],
+  ["179-sheet2.jpg",2,"Nails by Tena set 19"],
+  ["179-sheet2.jpg",3,"Nails by Tena set 20"],
+  ["179-sheet2.jpg",4,"Nails by Tena set 21"],
+  ["179-sheet2.jpg",5,"Nails by Tena set 22"],
+  ["179-sheet2.jpg",6,"Nails by Tena set 23"],
+  ["179-sheet2.jpg",7,"Nails by Tena set 24"],
+  ["179-sheet2.jpg",8,"Nails by Tena set 25"],
+  ["179-sheet2.jpg",9,"Nails by Tena set 26"],
+  ["179-sheet2.jpg",10,"Nails by Tena set 27"],
+  ["179-sheet2.jpg",11,"Nails by Tena set 28"],
+  ["179-sheet2.jpg",12,"Nails by Tena set 29"],
+  ["179-sheet2.jpg",13,"Nails by Tena set 30"],
+  ["179-sheet2.jpg",14,"Nails by Tena set 31"],
+  ["179-sheet2.jpg",15,"Nails by Tena set 32"],
+  ["182-sheet3.jpg",0,"Nails by Tena set 33"],
+  ["182-sheet3.jpg",1,"Nails by Tena set 34"],
+  ["182-sheet3.jpg",2,"Nails by Tena set 35"],
+  ["182-sheet3.jpg",3,"Nails by Tena set 36"],
+  ["182-sheet3.jpg",4,"Nails by Tena set 37"],
+  ["182-sheet3.jpg",5,"Nails by Tena set 38"],
+  ["182-sheet3.jpg",6,"Nails by Tena set 39"],
+  ["182-sheet3.jpg",7,"Nails by Tena set 40"],
+  ["182-sheet3.jpg",8,"Nails by Tena set 41"],
+  ["182-sheet3.jpg",9,"Nails by Tena set 42"],
+  ["182-sheet3.jpg",10,"Nails by Tena set 43"],
+  ["182-sheet3.jpg",11,"Nails by Tena set 44"],
+  ["182-sheet3.jpg",12,"Nails by Tena set 45"],
+  ["182-sheet3.jpg",13,"Nails by Tena set 46"],
+  ["182-sheet3.jpg",14,"Nails by Tena set 47"],
+  ["182-sheet3.jpg",15,"Nails by Tena set 48"],
+  ["181-sheet4.jpg",0,"Nails by Tena set 49"],
+  ["181-sheet4.jpg",1,"Nails by Tena set 50"],
+  ["181-sheet4.jpg",2,"Nails by Tena set 51"],
+  ["181-sheet4.jpg",3,"Nails by Tena set 52"],
+  ["181-sheet4.jpg",4,"Nails by Tena set 53"]
+];  // [sprite sheet, tile 0-15 (4x4), alt text]             // image links, e.g. ["img/set1.jpg","img/set2.jpg"]
+const REVIEWS = [];             // approved only: [["Great set!","Name",5]]
+/* Review form: posts to a Google Form whose answers land in a private Google Sheet */
+const REVIEW_FORM = { url:"", name:"", rating:"", comment:"" };  // url = .../formResponse, others = entry.123456
 const HOURS = "Winter: 9am to 6pm. Summer: 11am to 9pm.";               // e.g. "Sat to Thu, 11am to 8pm"
 const LOCATION = "New Cairo, Fifth Settlement, Mountain View Hyde Park";            // address text
 const MAP_LINK = "https://www.google.com/maps/search/?api=1&query=Mountain+View+Hyde+Park+Fifth+Settlement+New+Cairo";            // Google Maps link
@@ -551,8 +650,36 @@ if(OFFER){
 }
 /* ---------- Optional sections ---------- */
 if(REEL_URL){ $("reelSec").style.display = ""; $("reel").innerHTML = `<video src="${REEL_URL}" controls playsinline preload="metadata"></video>`; }
-if(GALLERY.length){ $("gallerySec").style.display = ""; $("gallery").innerHTML = GALLERY.map(u => `<img src="${u}" alt="Nails by Tena set" loading="lazy">`).join(""); }
-if(REVIEWS.length){ $("reviewsSec").style.display = ""; $("reviews").innerHTML = REVIEWS.map(([t,n]) => `<div class="rev rv"><p>&ldquo;${t}&rdquo;</p><span>${n}</span></div>`).join(""); }
+if(GALLERY.length){ $("gallerySec").style.display = ""; $("gallery").innerHTML = GALLERY.map(([f,k,a]) => `<div role="img" aria-label="${a}" style="background-image:url(${f});background-size:400% 400%;background-position:${(k%4)*100/3}% ${Math.floor(k/4)*100/3}%"></div>`).join(""); }
+if(REVIEWS.length || REVIEW_FORM.url){ $("reviewsSec").style.display = "";
+  const esc = x => String(x).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  $("reviews").innerHTML = REVIEWS.map(([t,n,r]) => `<div class="rev rv">${r?`<div class="stars" aria-label="${+r} out of 5 stars">${"★".repeat(+r)}${"☆".repeat(5-r)}</div>`:""}<p>&ldquo;${esc(t)}&rdquo;</p><span>${esc(n)}</span></div>`).join("");
+  if(!REVIEW_FORM.url) $("revOpen").style.display = "none";
+}
+(function(){
+  const modal=$("revModal"), box=$("rvStars"); let rate=0;
+  box.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" data-r="${i}" aria-label="${i} star${i>1?"s":""}">★</button>`).join("");
+  const paint=()=>box.querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.r<=rate));
+  box.onclick=e=>{const b=e.target.closest("button"); if(b){rate=+b.dataset.r; paint();}};
+  $("revOpen").onclick=()=>{ $("rvMsg").textContent=""; $("rvSend").disabled=false; modal.classList.add("on"); $("rvName").focus(); };
+  const close=()=>modal.classList.remove("on");
+  $("rvCancel").onclick=close;
+  modal.onclick=e=>{ if(e.target===modal) close(); };
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
+  $("revForm").onsubmit=async e=>{ e.preventDefault();
+    if(!rate){ $("rvMsg").textContent="Please pick a star rating."; return; }
+    const fd=new FormData();
+    fd.append(REVIEW_FORM.name,$("rvName").value.trim());
+    fd.append(REVIEW_FORM.rating,String(rate));
+    fd.append(REVIEW_FORM.comment,$("rvText").value.trim());
+    $("rvSend").disabled=true; $("rvMsg").textContent="Sending...";
+    try{
+      await fetch(REVIEW_FORM.url,{method:"POST",mode:"no-cors",body:fd});
+      $("rvMsg").textContent="Thank you! Your review will show after we approve it.";
+      $("revForm").reset(); rate=0; paint(); setTimeout(close,2500);
+    }catch(err){ $("rvMsg").textContent="Could not send. Please try again."; $("rvSend").disabled=false; }
+  };
+})();
 if(HOURS || LOCATION){ $("infoSec").style.display = "";
   $("info").innerHTML = (HOURS ? `<p>${HOURS}</p>` : "") + (LOCATION ? `<p>${LOCATION}</p>` : "") + (MAP_LINK ? `<p><a href="${MAP_LINK}" target="_blank" rel="noopener" style="color:var(--olive)">Open in Maps</a></p>` : ""); }
 $("tips").innerHTML = AFTERCARE.map(t => `<li>${t}</li>`).join("");
