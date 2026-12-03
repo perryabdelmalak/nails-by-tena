@@ -501,7 +501,7 @@ body.ar .nav .brand,body.ar .wordmark{font-family:var(--serif)}
 
 <section id="reelSec" style="display:none"><div class="eyebrow rv">Watch</div><h2 class="rv">Our Work</h2><div class="rule"></div><div class="reel" id="reel"></div></section>
 <section id="gallerySec" style="display:none"><div class="eyebrow rv">Gallery</div><h2 class="rv">Recent Sets</h2><div class="rule"></div><div class="gal" id="gallery"></div></section>
-<section id="reviewsSec" style="display:none"><div class="rev-head"><div><div class="eyebrow rv">Love Notes</div><h2 class="rv">Reviews</h2></div><div class="arrows"><button type="button" id="revPrev" aria-label="Previous">&#8592;</button><button type="button" id="revNext" aria-label="Next">&#8594;</button></div></div><div id="reviews"></div><div style="text-align:center"><button class="btn revbtn" id="revOpen" type="button">Leave a review</button></div></section>
+<section id="reviewsSec" style="display:none"><div class="rev-head"><div><div class="eyebrow rv">Love Notes</div><h2 class="rv">Reviews</h2></div><div class="arrows"><button type="button" id="revPrev" aria-label="Previous">&#8592;</button><button type="button" id="revNext" aria-label="Next">&#8594;</button></div></div><div id="reviews"></div><div style="text-align:center"><button class="btn revbtn" id="revOpen" type="button">Add a review</button></div></section>
 <div class="modal" id="revModal" role="dialog" aria-modal="true" aria-labelledby="revTitle"><form id="revForm">
 <h3 id="revTitle">Leave a review</h3>
 <label for="rvName">Your name</label><input type="text" id="rvName" maxlength="60" required>
@@ -931,14 +931,14 @@ if(GALLERY.length){ $("gallerySec").style.display = "";
 if(REVIEWS.length || REVIEW_FORM.url){ $("reviewsSec").style.display = "";
   const esc = x => String(x).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   $("reviews").innerHTML = REVIEWS.map(([t,n,r]) => `<div class="rev rv">${r?`<div class="stars" aria-label="${+r} out of 5 stars">${"★".repeat(+r)}${"☆".repeat(5-r)}</div>`:""}${esc(t).split("\n\n").map(x => `<p dir="auto">${x}</p>`).join("")}<span>${esc(n)}</span></div>`).join("");
-  if(!REVIEW_FORM.url) $("revOpen").style.display = "none";
+  
 }
 (function(){
   const modal=$("revModal"), box=$("rvStars"); let rate=0;
   box.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" data-r="${i}" aria-label="${i} star${i>1?"s":""}">★</button>`).join("");
   const paint=()=>box.querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.r<=rate));
   box.onclick=e=>{const b=e.target.closest("button"); if(b){rate=+b.dataset.r; paint();}};
-  $("revOpen").onclick=()=>{ $("rvMsg").textContent=""; $("rvSend").disabled=false; modal.classList.add("on"); $("rvName").focus(); };
+  $("revOpen").onclick=()=>{ if(!REVIEW_FORM.url){ var ar=document.documentElement.dir==="rtl"; window.open("https://wa.me/201222872888?text="+encodeURIComponent(ar?"أهلاً تينا! حابة أضيف تقييم عن تجربتي:\n\nالاسم: \nعدد النجوم (من 5): \nالتقييم: ":"Hi Tena! I'd like to add a review:\n\nName: \nStars (out of 5): \nReview: "),"_blank","noopener"); return; }  $("rvMsg").textContent=""; $("rvSend").disabled=false; modal.classList.add("on"); $("rvName").focus(); };
   const close=()=>modal.classList.remove("on");
   $("rvCancel").onclick=close;
   modal.onclick=e=>{ if(e.target===modal) close(); };
@@ -1019,7 +1019,7 @@ function tr(t){
   r=M(r);
   return t.replace(k,function(){return r});
 }
-Object.assign(AR,{"Prices": "الأسعار", "Build your total": "احسبي إجمالي طلبك", "FAQ": "أسئلة شائعة", "Book": "احجزي", "Scroll": "اسحبي", "Gel": "جل", "Extensions": "إكستنشن", "Nail Art": "نيل آرت", "Press-ons": "بريس أون", "The Studio": "الاستوديو", "Nails as": "الأظافر", "art": "فن", ", made to last.": "، بتدوم.", "Clean tools, careful detail and a high shine finish. Every set is shaped for your hands, in New Cairo.": "أدوات نضيفة، اهتمام بالتفاصيل، ولمعة عالية. كل طقم بيتشكل على إيديكي، في القاهرة الجديدة."});
+Object.assign(AR,{"Add a review": "ضيفي تقييم", "Prices": "الأسعار", "Build your total": "احسبي إجمالي طلبك", "FAQ": "أسئلة شائعة", "Book": "احجزي", "Scroll": "اسحبي", "Gel": "جل", "Extensions": "إكستنشن", "Nail Art": "نيل آرت", "Press-ons": "بريس أون", "The Studio": "الاستوديو", "Nails as": "الأظافر", "art": "فن", ", made to last.": "، بتدوم.", "Clean tools, careful detail and a high shine finish. Every set is shaped for your hands, in New Cairo.": "أدوات نضيفة، اهتمام بالتفاصيل، ولمعة عالية. كل طقم بيتشكل على إيديكي، في القاهرة الجديدة."});
 var orig=new WeakMap(), lang="en";
 var SKIP=["SCRIPT","STYLE","TEXTAREA","INPUT"];
 function walk(root){
