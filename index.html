@@ -964,7 +964,7 @@ if(REVIEWS.length || REVIEW_FORM.url){ $("reviewsSec").style.display = "";
       if(localStorage.getItem("nbt_rev")&&Date.now()-(+localStorage.getItem("nbt_rev"))<600000){ $("rvMsg").textContent=arl?"وصلنا تقييمك، شكراً ليكي! لو عايزة تضيفي تقييم تاني، جربي بعد شوية.":"Thank you, we already received your review! If you want to add another one, please try again in a few minutes."; return; }
       fd.append("_captcha","false"); fd.append("_subject","Nails by Tena: new review to approve"); fd.append("_template","table");
       var ctl=new AbortController(); var tm=setTimeout(()=>ctl.abort(),12000); var rr=await fetch(REVIEW_FORM.url,{method:"POST",body:fd,headers:{"Accept":"application/json"},signal:ctl.signal}); clearTimeout(tm);
-      var jj=await rr.json(); if(rr.status===429){ $("rvMsg").textContent=document.documentElement.dir==="rtl"?"استنّي دقيقة وجربي تاني، شكراً لصبرك.":"Lots of reviews at once. Please wait a minute and try again, thank you!"; $("rvSend").disabled=false; return; } if(!rr.ok||String(jj.success)!=="true") throw new Error("send");
+      var jj={}; try{jj=await rr.json();}catch(_e){} if(rr.status===429){ $("rvMsg").textContent=document.documentElement.dir==="rtl"?"استنّي دقيقة وجربي تاني، شكراً لصبرك.":"Lots of reviews at once. Please wait a minute and try again, thank you!"; $("rvSend").disabled=false; return; } if(!rr.ok||String(jj.success)==="false") throw new Error("send");
       localStorage.setItem("nbt_rev",String(Date.now()));
       $("rvMsg").textContent=document.documentElement.dir==="rtl"?"شكراً! تقييمك هيظهر بعد ما نوافق عليه.":"Thank you! Your review will show after we approve it.";
       $("revForm").reset(); rate=0; paint(); setTimeout(close,2500);
