@@ -961,14 +961,17 @@ if(REVIEWS.length || REVIEW_FORM.url){ $("reviewsSec").style.display = "";
       var arl=document.documentElement.dir==="rtl";
       if($("rvHp").value){ $("rvMsg").textContent=arl?"شكراً!":"Thank you!"; return; }
       if(Date.now()-openedAt<4000){ $("rvMsg").textContent=arl?"استني ثواني وجربي تاني.":"Please wait a few seconds and try again."; $("rvSend").disabled=false; return; }
-      if(localStorage.getItem("nbt_rev")&&Date.now()-(+localStorage.getItem("nbt_rev"))<600000){ $("rvMsg").textContent=arl?"وصلنا تقييمك، شكراً!":"We already got your review, thank you!"; return; }
+      if(localStorage.getItem("nbt_rev")&&Date.now()-(+localStorage.getItem("nbt_rev"))<600000){ $("rvMsg").textContent=arl?"وصلنا تقييمك، شكراً ليكي! لو عايزة تضيفي تقييم تاني، جربي بعد شوية.":"Thank you, we already received your review! If you want to add another one, please try again in a few minutes."; return; }
       fd.append("_captcha","false"); fd.append("_subject","Nails by Tena: new review to approve"); fd.append("_template","table");
-      var rr=await fetch(REVIEW_FORM.url,{method:"POST",body:fd,headers:{"Accept":"application/json"}});
-      var jj=await rr.json(); if(!rr.ok||String(jj.success)!=="true") throw new Error("send");
+      var ctl=new AbortController(); var tm=setTimeout(()=>ctl.abort(),12000); var rr=await fetch(REVIEW_FORM.url,{method:"POST",body:fd,headers:{"Accept":"application/json"},signal:ctl.signal}); clearTimeout(tm);
+      var jj=await rr.json(); if(rr.status===429){ $("rvMsg").textContent=document.documentElement.dir==="rtl"?"استنّي دقيقة وجربي تاني، شكراً لصبرك.":"Lots of reviews at once. Please wait a minute and try again, thank you!"; $("rvSend").disabled=false; return; } if(!rr.ok||String(jj.success)!=="true") throw new Error("send");
       localStorage.setItem("nbt_rev",String(Date.now()));
       $("rvMsg").textContent=document.documentElement.dir==="rtl"?"شكراً! تقييمك هيظهر بعد ما نوافق عليه.":"Thank you! Your review will show after we approve it.";
       $("revForm").reset(); rate=0; paint(); setTimeout(close,2500);
-    }catch(err){ $("rvMsg").textContent=document.documentElement.dir==="rtl"?"ماتبعتش. جربي تاني.":"Could not send. Please try again."; $("rvSend").disabled=false; }
+    }catch(err){ var ar2=document.documentElement.dir==="rtl"; var nm=$("rvName").value.trim(), tx=$("rvText").value.trim();
+      var wt=ar2?("أهلاً تينا! حابة أضيف تقييم:\n\nالاسم: "+nm+"\nعدد النجوم (من 5): "+rate+"\nالتقييم: "+tx):("Hi Tena! I'd like to add a review:\n\nName: "+nm+"\nStars (out of 5): "+rate+"\nReview: "+tx);
+      var wl="https://wa.me/201222872888?text="+encodeURIComponent(wt);
+      $("rvMsg").innerHTML=(ar2?"مقدرناش نبعت من هنا. ابعتيه على واتساب بضغطة واحدة: ":"We couldn't send it from here. Send it on WhatsApp in one tap: ")+'<a href="'+wl+'" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;padding:10px 18px;border-radius:999px;background:#25D366;color:#fff;text-decoration:none">'+(ar2?"ابعتي على واتساب":"Send on WhatsApp")+'</a>'; $("rvSend").disabled=false; }
   };
 })();
 if(HOURS || LOCATION){ $("infoSec").style.display = "";
