@@ -396,6 +396,13 @@ body.ar h1,body.ar h2{line-height:1.25}
 body.ar .hero h1{font-size:clamp(3.6rem,11vw,8rem)}
 body.ar .nav .brand,body.ar .wordmark{font-family:var(--serif)}
 #contacts a{unicode-bidi:isolate;direction:ltr;display:inline-block}
+
+/* review call to action */
+.revcta{text-align:center;padding:46px 24px 0}
+.revcta p{font-family:var(--serif);font-style:italic;font-size:1.5rem;margin-bottom:22px;color:var(--ink)}
+.revbtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.revcta .revbtn{background:var(--ink);color:#fff;padding:20px 46px;font-size:.78rem}
+.revcta .btn.ghost{color:var(--ink);border-color:var(--ink)}
 </style>
 </head>
 <body>
@@ -500,9 +507,9 @@ body.ar .nav .brand,body.ar .wordmark{font-family:var(--serif)}
 
 <section id="reelSec" style="display:none"><div class="eyebrow rv">Watch</div><h2 class="rv">Our Work</h2><div class="rule"></div><div class="reel" id="reel"></div></section>
 <section id="gallerySec" style="display:none"><div class="eyebrow rv">Gallery</div><h2 class="rv">Recent Sets</h2><div class="rule"></div><div class="gal" id="gallery"></div></section>
-<section id="reviewsSec" style="display:none"><div class="rev-head"><div><div class="eyebrow rv">Love Notes</div><h2 class="rv">Reviews</h2></div><div class="arrows"><button type="button" id="revPrev" aria-label="Previous">&#8592;</button><button type="button" id="revNext" aria-label="Next">&#8594;</button></div></div><div id="reviews"></div><div style="text-align:center"><button class="btn revbtn" id="revOpen" type="button">Add a review</button></div></section>
+<section id="reviewsSec" style="display:none"><div class="rev-head"><div><div class="eyebrow rv">Love Notes</div><h2 class="rv">Reviews</h2></div><div class="arrows"><button type="button" id="revPrev" aria-label="Previous">&#8592;</button><button type="button" id="revNext" aria-label="Next">&#8594;</button></div></div><div id="reviews"></div><div class="revcta"><p>Been to Tena? Share your experience.</p><div class="revbtns"><button class="btn revbtn" id="revOpen" type="button">Add a review</button><a class="btn ghost" id="revGoogle" href="#" target="_blank" rel="noopener" style="display:none">Review us on Google</a></div></div></section>
 <div class="modal" id="revModal" role="dialog" aria-modal="true" aria-labelledby="revTitle"><form id="revForm">
-<h3 id="revTitle">Leave a review</h3>
+<h3 id="revTitle">Add a review</h3><input type="text" id="rvHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0">
 <label for="rvName">Your name</label><input type="text" id="rvName" maxlength="60" required>
 <label>Rating</label><div class="starpick" id="rvStars" role="group" aria-label="Star rating"></div>
 <label for="rvText">Your comment</label><textarea id="rvText" rows="4" maxlength="600" required></textarea>
@@ -706,7 +713,8 @@ const REVIEWS = [
  ]
 ];             // approved only: [["Great set!","Name",5]]
 /* Review form: posts to a Google Form whose answers land in a private Google Sheet */
-const REVIEW_FORM = { url:"", name:"", rating:"", comment:"" };  // url = .../formResponse, others = entry.123456
+const REVIEW_FORM = { url:"https://formsubmit.co/ajax/8c1baaf6fc4e2e3de1f9c2bb724b2dee", name:"name", rating:"rating", comment:"comment" };
+const GOOGLE_REVIEW_URL = "";   // paste the Google review link here, a second button appears  // url = .../formResponse, others = entry.123456
 const HOURS = "Winter: 9am to 6pm. Summer: 11am to 9pm.";               // e.g. "Sat to Thu, 11am to 8pm"
 const LOCATION = "New Cairo, Fifth Settlement, Mountain View Hyde Park";            // address text
 const MAP_LINK = "https://www.google.com/maps/search/?api=1&query=Mountain+View+Hyde+Park+Fifth+Settlement+New+Cairo";            // Google Maps link
@@ -933,27 +941,34 @@ if(REVIEWS.length || REVIEW_FORM.url){ $("reviewsSec").style.display = "";
   
 }
 (function(){
-  const modal=$("revModal"), box=$("rvStars"); let rate=0;
+  const modal=$("revModal"), box=$("rvStars"); let rate=0, openedAt=0; if(GOOGLE_REVIEW_URL){ $("revGoogle").href=GOOGLE_REVIEW_URL; $("revGoogle").style.display=""; }
   box.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" data-r="${i}" aria-label="${i} star${i>1?"s":""}">★</button>`).join("");
   const paint=()=>box.querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.r<=rate));
   box.onclick=e=>{const b=e.target.closest("button"); if(b){rate=+b.dataset.r; paint();}};
-  $("revOpen").onclick=()=>{ if(!REVIEW_FORM.url){ var ar=document.documentElement.dir==="rtl"; window.open("https://wa.me/201222872888?text="+encodeURIComponent(ar?"أهلاً تينا! حابة أضيف تقييم عن تجربتي:\n\nالاسم: \nعدد النجوم (من 5): \nالتقييم: ":"Hi Tena! I'd like to add a review:\n\nName: \nStars (out of 5): \nReview: "),"_blank","noopener"); return; }  $("rvMsg").textContent=""; $("rvSend").disabled=false; modal.classList.add("on"); $("rvName").focus(); };
+  $("revOpen").onclick=()=>{ openedAt=Date.now(); if(!REVIEW_FORM.url){ var ar=document.documentElement.dir==="rtl"; window.open("https://wa.me/201222872888?text="+encodeURIComponent(ar?"أهلاً تينا! حابة أضيف تقييم عن تجربتي:\n\nالاسم: \nعدد النجوم (من 5): \nالتقييم: ":"Hi Tena! I'd like to add a review:\n\nName: \nStars (out of 5): \nReview: "),"_blank","noopener"); return; }  $("rvMsg").textContent=""; $("rvSend").disabled=false; modal.classList.add("on"); $("rvName").focus(); };
   const close=()=>modal.classList.remove("on");
   $("rvCancel").onclick=close;
   modal.onclick=e=>{ if(e.target===modal) close(); };
   document.addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
   $("revForm").onsubmit=async e=>{ e.preventDefault();
-    if(!rate){ $("rvMsg").textContent="Please pick a star rating."; return; }
+    if(!rate){ $("rvMsg").textContent=document.documentElement.dir==="rtl"?"اختاري عدد النجوم.":"Please pick a star rating."; return; }
     const fd=new FormData();
     fd.append(REVIEW_FORM.name,$("rvName").value.trim());
     fd.append(REVIEW_FORM.rating,String(rate));
     fd.append(REVIEW_FORM.comment,$("rvText").value.trim());
-    $("rvSend").disabled=true; $("rvMsg").textContent="Sending...";
+    $("rvSend").disabled=true; $("rvMsg").textContent=document.documentElement.dir==="rtl"?"جاري الإرسال...":"Sending...";
     try{
-      await fetch(REVIEW_FORM.url,{method:"POST",mode:"no-cors",body:fd});
-      $("rvMsg").textContent="Thank you! Your review will show after we approve it.";
+      var arl=document.documentElement.dir==="rtl";
+      if($("rvHp").value){ $("rvMsg").textContent=arl?"شكراً!":"Thank you!"; return; }
+      if(Date.now()-openedAt<4000){ $("rvMsg").textContent=arl?"استني ثواني وجربي تاني.":"Please wait a few seconds and try again."; $("rvSend").disabled=false; return; }
+      if(localStorage.getItem("nbt_rev")&&Date.now()-(+localStorage.getItem("nbt_rev"))<600000){ $("rvMsg").textContent=arl?"وصلنا تقييمك، شكراً!":"We already got your review, thank you!"; return; }
+      fd.append("_captcha","false"); fd.append("_subject","Nails by Tena: new review to approve"); fd.append("_template","table");
+      var rr=await fetch(REVIEW_FORM.url,{method:"POST",body:fd,headers:{"Accept":"application/json"}});
+      var jj=await rr.json(); if(!rr.ok||String(jj.success)!=="true") throw new Error("send");
+      localStorage.setItem("nbt_rev",String(Date.now()));
+      $("rvMsg").textContent=document.documentElement.dir==="rtl"?"شكراً! تقييمك هيظهر بعد ما نوافق عليه.":"Thank you! Your review will show after we approve it.";
       $("revForm").reset(); rate=0; paint(); setTimeout(close,2500);
-    }catch(err){ $("rvMsg").textContent="Could not send. Please try again."; $("rvSend").disabled=false; }
+    }catch(err){ $("rvMsg").textContent=document.documentElement.dir==="rtl"?"ماتبعتش. جربي تاني.":"Could not send. Please try again."; $("rvSend").disabled=false; }
   };
 })();
 if(HOURS || LOCATION){ $("infoSec").style.display = "";
@@ -1018,7 +1033,7 @@ function tr(t){
   r=M(r);
   return t.replace(k,function(){return r});
 }
-Object.assign(AR,{"Add a review": "ضيفي تقييم", "Prices": "الأسعار", "Build your total": "احسبي إجمالي طلبك", "FAQ": "أسئلة شائعة", "Book": "احجزي", "Scroll": "اسحبي", "Gel": "جل", "Extensions": "إكستنشن", "Nail Art": "نيل آرت", "Press-ons": "بريس أون", "The Studio": "الاستوديو", "Nails as": "الأظافر", "art": "فن", ", made to last.": "، بتدوم.", "Clean tools, careful detail and a high shine finish. Every set is shaped for your hands, in New Cairo.": "أدوات نضيفة، اهتمام بالتفاصيل، ولمعة عالية. كل طقم بيتشكل على إيديكي، في القاهرة الجديدة."});
+Object.assign(AR,{"Been to Tena? Share your experience.": "زرتي تينا؟ شاركينا تجربتك.", "Review us on Google": "قيّمينا على جوجل", "Add a review": "ضيفي تقييم", "Prices": "الأسعار", "Build your total": "احسبي إجمالي طلبك", "FAQ": "أسئلة شائعة", "Book": "احجزي", "Scroll": "اسحبي", "Gel": "جل", "Extensions": "إكستنشن", "Nail Art": "نيل آرت", "Press-ons": "بريس أون", "The Studio": "الاستوديو", "Nails as": "الأظافر", "art": "فن", ", made to last.": "، بتدوم.", "Clean tools, careful detail and a high shine finish. Every set is shaped for your hands, in New Cairo.": "أدوات نضيفة، اهتمام بالتفاصيل، ولمعة عالية. كل طقم بيتشكل على إيديكي، في القاهرة الجديدة."});
 var orig=new WeakMap(), lang="en";
 var SKIP=["SCRIPT","STYLE","TEXTAREA","INPUT"];
 function walk(root){
