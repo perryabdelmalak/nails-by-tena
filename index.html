@@ -127,6 +127,16 @@ h2 em,h3 em{font-style:italic}
 .step button:active{transform:scale(.88)}
 .step button:disabled{opacity:.28;cursor:not-allowed}
 .step span{min-width:20px;text-align:center;font-family:var(--serif);font-size:1.3rem}
+.dopts{display:grid;gap:10px}
+.dopt{background:rgba(255,251,244,.04);border:1px solid rgba(216,207,188,.3);padding:13px 15px;transition:.3s}
+.dopt.on{border-color:var(--bone);background:rgba(216,207,188,.14)}
+.dopt .dhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dopt .n{font-family:var(--serif);font-size:1.12rem;line-height:1.2;min-width:0}
+.dopt .d{font-size:.76rem;color:var(--slopes);line-height:1.45;margin-top:4px}
+.dopt .line{font-size:.82rem;color:var(--bone);margin-top:5px}
+.dopt .step{flex:0 0 auto}
+.dopt .step button{width:34px;height:34px;font-size:.95rem}
+.dopt .step span{min-width:18px;font-size:1.1rem}
 .band .note{color:var(--slopes)}
 .sect{font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--bone);margin:32px 0 14px;text-align:center}
 .chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
@@ -474,7 +484,7 @@ body.ar .nav .brand,body.ar .wordmark{font-family:var(--serif)}
   <div class="eyebrow rv">Build Your Look</div>
   <h2 class="rv">Price Calculator</h2>
   <div class="rule"></div>
-  <p class="sub">Pick your design, add a service, and watch your total update live. Final price may change with nail length.</p>
+  <p class="sub">Pick your design, add a service, and watch your total update live. Every design is priced per nail, and Mix &amp; Match lets you layer more than one design on the same nail. Final price may change with nail length.</p>
 
   <div class="calc">
     <div class="tabs">
@@ -503,7 +513,7 @@ body.ar .nav .brand,body.ar .wordmark{font-family:var(--serif)}
     <div class="hands" id="hands"></div>
     <div class="pick" id="pick"></div>
     <div class="sect">Add-ons (optional)</div>
-    <div class="chips" id="addons"></div>
+    <div class="dopts" id="addons"></div>
     <div class="total">
       <small>Your estimate</small>
       <div class="amt" id="amt">E£0</div>
@@ -552,7 +562,7 @@ body.ar .nav .brand,body.ar .wordmark{font-family:var(--serif)}
   <div style="margin-top:30px">
     <details><summary>How long does it last?</summary><p>It depends on the service. Gel polish, peel off gel and extensions each wear differently, so message me and I'll advise what suits your lifestyle.</p></details>
     <details><summary>How do I book?</summary><p>Message me on WhatsApp (or send a DM on social media). Use the calculator above and the button will send me your selection directly.</p></details>
-    <details><summary>What do I have to choose?</summary><p>You must pick a service: gel extension, refill, peel off, gel polish or press-on. Nail art is optional and priced on top.</p></details>
+    <details><summary>What do I have to choose?</summary><p>You must pick a service: gel extension, refill, peel off, gel polish or press-on. Nail art is optional and priced per nail, so one design can go on a few nails and two designs can share the same nail.</p></details>
     <details><summary>What if I have broken nails?</summary><p>A refill includes 2 broken nails. Each broken nail after that is E£100.</p></details>
     <details><summary>Cancellation policy</summary><p>Please let me know at least 24 hours before your appointment if you need to cancel. If you do not, a E£200 fee applies on your next visit.</p></details>
     <details><summary>Do I need to pay a deposit?</summary><p>No deposit required.</p></details>
@@ -808,9 +818,9 @@ $("lists2").innerHTML = group("Extra", EXTRA, "Products available for purchase."
 
 /* ---------- Calculator state ---------- */
 let mode = "set", setTier = -1, mix = TIERS.map(() => 0);
-const addons = new Set();
 const MAIN_NAMES = ["Removal Only (returning client)","Removal Only (new client)","New client with nails from another salon, removal with any service","Gel Polish (One Plain Color)","Peel Off Gel (One Plain Color)","Gel Extension","Gel Refill (includes 2 broken nails)"];
 const ADDON_LIST = [...PRESS_ON.filter(([n]) => !n.startsWith("Plain Color")).map(([n,p]) => ["Press-on: "+n, p]), ...GEL.filter(([n]) => !MAIN_NAMES.includes(n))];
+const addonQty = ADDON_LIST.map(() => 0);   // how many of each add-on
 let service = -1, broken = 0, newClient = false, otherSalon = false;
 
 /* Mix cost: if all nails are the same tier, charge the cheaper full-set price */
@@ -818,11 +828,27 @@ function mixCost(i){ return mix[i] >= NAILS_PER_SET ? TIERS[i].full : mix[i] * T
 
 function build(){
   $("hands").innerHTML = Array.from({length:NAILS_PER_SET}, () => '<div class="nail"></div>').join("");
-  $("addons").innerHTML = ADDON_LIST.map(([n,p],i) =>
-    `<button class="chip" data-i="${i}">${n} · ${money(p)}</button>`).join("");
-  document.querySelectorAll("#addons .chip").forEach(c => c.onclick = () => {
-    const i = +c.dataset.i;
-    addons.has(i) ? addons.delete(i) : addons.add(i);
+}
+
+/* Add-ons: each one gets a how-many count from 0 to 10, not a yes/no tick */
+function renderAddons(){
+  $("addons").innerHTML = ADDON_LIST.map(([n,p],i) => {
+    const q = addonQty[i];
+    return `<div class="dopt ${q?'on':''}">
+      <div class="dhead"><div class="n">${n}</div>
+        <div class="step" data-a="${i}">
+          <button type="button" data-d="-1" ${q<=0?'disabled':''} aria-label="Fewer ${n}">&minus;</button>
+          <span>${q}</span>
+          <button type="button" data-d="1" ${q>=NAILS_PER_SET?'disabled':''} aria-label="More ${n}">+</button>
+        </div>
+      </div>
+      <div class="d">${money(p)} each</div>
+      ${q ? `<div class="line">${q} × ${money(p)} = ${money(q*p)}</div>` : ""}
+    </div>`;
+  }).join("");
+  document.querySelectorAll("#addons .step button").forEach(b => b.onclick = () => {
+    const i = +b.closest(".step").dataset.a;
+    addonQty[i] = Math.max(0, Math.min(NAILS_PER_SET, addonQty[i] + (+b.dataset.d)));
     update();
   });
 }
@@ -831,22 +857,33 @@ function renderPick(){
   if(mode === "set"){
     $("pick").innerHTML = `<button class="opt ${setTier===-1?'on':''}" data-t="-1"><div><div class="n">No nail art</div><div class="d">Plain color only</div></div><div class="p">E£0</div></button>` + TIERS.map((t,i) => `
       <button class="opt ${i===setTier?'on':''}" data-t="${i}">
-        <div><div class="n">${t.label}: ${t.name}</div><div class="d">${t.styles}</div></div>
+        <div><div class="n">${t.label}: ${t.name}</div><div class="d">${t.styles}</div><div class="d">${money(t.per)} per nail, ${money(t.full)} for all ${NAILS_PER_SET}</div></div>
         <div class="p">${money(t.full)}</div></button>`).join("");
     document.querySelectorAll("#pick .opt").forEach(b => b.onclick = () => { setTier = +b.dataset.t; update(); });
   } else {
-    const used = mix.reduce((a,b) => a+b, 0);
-    $("pick").innerHTML = TIERS.map((t,i) => `
-      <div class="opt" style="cursor:default">
-        <div><div class="n">${t.label}: ${t.name}</div><div class="d">${money(t.per)} per nail</div></div>
-        <div class="step">
-          <button data-d="-1" data-t="${i}" ${mix[i]===0?'disabled':''}>−</button>
-          <span>${mix[i]}</span>
-          <button data-d="1" data-t="${i}" ${used>=NAILS_PER_SET?'disabled':''}>+</button>
-        </div></div>`).join("") +
-      `<p class="note">${used} of ${NAILS_PER_SET} nails chosen</p>`;
+    $("pick").innerHTML = TIERS.map((t,i) => {
+      const c = mix[i], cost = mixCost(i);
+      const line = c === 0 ? "Not in this set"
+        : (c >= NAILS_PER_SET ? `All ${NAILS_PER_SET} nails · ${money(t.full)}` : `${c} nail${c>1?"s":""} × ${money(t.per)} = ${money(cost)}`);
+      return `<div class="dopt ${c?'on':''}">
+        <div class="dhead">
+          <div class="n">${t.label}: ${t.name}</div>
+          <div class="step" data-t="${i}">
+            <button type="button" data-d="-1" ${c<=0?'disabled':''} aria-label="Fewer ${t.name}">&minus;</button>
+            <span>${c}</span>
+            <button type="button" data-d="1" ${c>=NAILS_PER_SET?'disabled':''} aria-label="More ${t.name}">+</button>
+          </div>
+        </div>
+        <div class="d">${t.styles}</div>
+        <div class="d">${money(t.per)} per nail · ${money(t.full)} for all ${NAILS_PER_SET}</div>
+        <div class="line">${line}</div>
+      </div>`;
+    }).join("") +
+      `<p class="note">Count each design once for every nail it goes on. Two designs can share the same nail, so the numbers can add up past ${NAILS_PER_SET}.</p>`;
     document.querySelectorAll("#pick .step button").forEach(b => b.onclick = () => {
-      mix[+b.dataset.t] += +b.dataset.d; update();
+      const i = +b.closest(".step").dataset.t;
+      mix[i] = Math.max(0, Math.min(NAILS_PER_SET, mix[i] + (+b.dataset.d)));
+      update();
     });
   }
 }
@@ -877,7 +914,7 @@ function update(){
   const nails = [...document.querySelectorAll(".nail")];
   let colors = [];
   if(mode === "set") colors = setTier < 0 ? [] : Array(NAILS_PER_SET).fill(TIERS[setTier].color);
-  else mix.forEach((c,i) => { for(let k=0;k<c;k++) colors.push(TIERS[i].color); });
+  else { colors = Array(NAILS_PER_SET).fill(""); mix.forEach((c,i) => { for(let k=0;k<c && k<NAILS_PER_SET;k++) colors[k] = TIERS[i].color; }); }
   nails.forEach((n,i) => {
     n.classList.toggle("f", !!colors[i]);
     n.style.background = colors[i] || "";
@@ -906,9 +943,11 @@ function update(){
       lines.push(`${TIERS[i].label} ${TIERS[i].name} x${c} nail${c>1?"s":""}: ${money(cost)}`);
     }});
   }
-  document.querySelectorAll("#addons .chip").forEach(c => c.classList.toggle("on", addons.has(+c.dataset.i)));
-  [...addons].sort((a,b)=>a-b).forEach(i => {
-    const [n,p] = ADDON_LIST[i]; total += p; lines.push(`${n}: ${money(p)}`);
+  renderAddons();
+  ADDON_LIST.forEach(([n,p],i) => {
+    const q = addonQty[i]; if(!q) return;
+    total += q * p;
+    lines.push(q > 1 ? `${n} x${q}: ${money(q*p)}` : `${n}: ${money(p)}`);
   });
 
   const un = $("unlock");
@@ -937,7 +976,7 @@ $("cliReturn").onclick = () => { newClient = false; otherSalon = false; update()
 $("cliNew").onclick = () => { newClient = true; update(); };
 $("otherSalon").onclick = () => { otherSalon = !otherSalon; update(); };
 $("tabSet").onclick = () => { mode = "set"; update(); };
-$("tabMix").onclick = () => { mode = "mix"; update(); };
+$("tabMix").onclick = () => { if(mix.every(c => c === 0) && setTier >= 0) mix[setTier] = NAILS_PER_SET; mode = "mix"; update(); };
 $("heroBook").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hi Tena! I'd like to book an appointment.")}`;
 
 const soc = SOCIALS.filter(([,u]) => u).map(([n,u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join("");
@@ -1048,6 +1087,12 @@ var RULES=[
  [/^New client, removing nails from another salon: \+(E£[\d,]+)$/,function(m){return "عميلة جديدة، إزالة ضوافر من صالون تاني: +"+m[1]}],
  [/^(Tier \d) (.+), full set: (E£[\d,]+)$/,function(m){return TIER[m[1]]+" "+piece(m[2])+"، سيت كامل: "+m[3]}],
  [/^(Tier \d) (.+) x(\d+) nails?: (E£[\d,]+)$/,function(m){return TIER[m[1]]+" "+piece(m[2])+" × "+m[3]+" ضفر: "+m[4]}],
+ [/^(\d+) nails? × (E£[\d,]+) = (E£[\d,]+)$/,function(m){return m[1]+" ضفر × "+m[2]+" = "+m[3]}],
+ [/^All (\d+) nails · (E£[\d,]+)$/,function(m){return "كل "+m[1]+" ضوافر · "+m[2]}],
+ [/^(E£[\d,]+) per nail · (E£[\d,]+) for all (\d+)$/,function(m){return m[1]+" للضفر · "+m[2]+" لكل "+m[3]+" ضوافر"}],
+ [/^(E£[\d,]+) per nail, (E£[\d,]+) for all (\d+)$/,function(m){return m[1]+" للضفر، "+m[2]+" لكل "+m[3]+" ضوافر"}],
+ [/^(E£[\d,]+) each$/,function(m){return m[1]+" للواحد"}],
+ [/^(.+) x(\d+): (E£[\d,]+)$/,function(m){return piece(m[1])+" × "+m[2]+": "+m[3]}],
  [/^(\d+) of (\d+) nails chosen$/,function(m){return "اخترتي "+m[1]+" من "+m[2]+" ضوافر"}],
  [/^(\d+) included, then (E£[\d,]+) per extra broken nail$/,function(m){return m[1]+" مشمولة، وبعدها "+m[2]+" لكل ضفر مكسور زيادة"}],
  [/^(E£[\d,]+) per nail$/,function(m){return m[1]+" للضفر الواحد"}],
@@ -1070,6 +1115,12 @@ function tr(t){
   return t.replace(k,function(){return r});
 }
 Object.assign(AR,{"Been to Tena? Share your experience.": "زرتي تينا؟ شاركينا تجربتك.", "Review us on Google": "قيّمينا على جوجل", "Add a review": "ضيفي تقييم", "Prices": "الأسعار", "Build your total": "احسبي إجمالي طلبك", "FAQ": "أسئلة شائعة", "Book": "احجزي", "Scroll": "اسحبي", "Gel": "جل", "Extensions": "إكستنشن", "Nail Art": "نيل آرت", "Press-ons": "بريس أون", "The Studio": "الاستوديو", "Nails as": "الأظافر", "art": "فن", ", made to last.": "، بتدوم.", "Clean tools, careful detail and a high shine finish. Every set is shaped for your hands, in New Cairo.": "أدوات نضيفة، اهتمام بالتفاصيل، ولمعة عالية. كل طقم بيتشكل على إيديكي، في القاهرة الجديدة."});
+Object.assign(AR,{
+ "Not in this set": "مش في السيت ده",
+ "Count each design once for every nail it goes on. Two designs can share the same nail, so the numbers can add up past 10.": "احسبي كل ديزاين مرة لكل ضفر بيتحط عليه. ممكن ديزاينين يبقوا على نفس الضفر، فالأرقام ممكن توصل لأكتر من 10.",
+ "Pick your design, add a service, and watch your total update live. Every design is priced per nail, and Mix & Match lets you layer more than one design on the same nail. Final price may change with nail length.": "اختاري الديزاين وضيفي الخدمة وشوفي الإجمالي بيتغير قدامك. كل ديزاين سعره للضفر، وميكس آند ماتش بيخليكي تحطي أكتر من ديزاين على نفس الضفر. السعر النهائي ممكن يتغير حسب طول الضوافر.",
+ "You must pick a service: gel extension, refill, peel off, gel polish or press-on. Nail art is optional and priced per nail, so one design can go on a few nails and two designs can share the same nail.": "لازم تختاري خدمة: جل إكستنشن، ريفيل، بيل أوف، جل بوليش أو برس أون. النيل آرت اختياري وسعره للضفر، فديزاين واحد ممكن يتحط على كام ضفر وديزاينين يبقوا على نفس الضفر."
+});
 var orig=new WeakMap(), lang="en";
 var SKIP=["SCRIPT","STYLE","TEXTAREA","INPUT"];
 function walk(root){
