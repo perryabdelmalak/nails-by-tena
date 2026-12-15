@@ -424,6 +424,17 @@ body.ar .nav .brand,body.ar .wordmark{font-family:var(--serif)}
 .revbtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .revcta .revbtn{background:var(--ink);color:#fff;padding:20px 46px;font-size:.78rem}
 .revcta .btn.ghost{color:var(--ink);border-color:var(--ink)}
+
+/* smear carousel */
+#smearWrap{position:relative;height:min(78vh,560px);margin-top:26px;overflow:hidden;outline:none;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+#smearWrap:active{cursor:grabbing}
+#smearCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.smear-cap{position:absolute;left:0;right:0;bottom:4px;text-align:center;pointer-events:none}
+.smear-cap .c{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;color:var(--olive);margin:0}
+.smear-arrows{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 2px;pointer-events:none}
+.smear-arrows button{pointer-events:auto;width:42px;height:42px;border-radius:50%;border:0;background:rgba(21,20,15,.5);color:#fff;font-size:1.3rem;line-height:1;cursor:pointer;transition:background .2s}
+.smear-arrows button:hover{background:rgba(21,20,15,.78)}
+@media(max-width:560px){#smearWrap{height:min(72vh,460px)}.smear-arrows button{width:36px;height:36px;font-size:1.1rem}}
 </style>
 <style>footer p.credit{margin:34px 0 0;font-size:.72rem;letter-spacing:.06em;opacity:.6}footer p.credit a,footer p.credit a:visited{color:#cfc6b6!important;text-decoration:none!important;border-bottom:1px solid rgba(207,198,182,.35)}footer p.credit a:hover{opacity:1}body.ar footer p.credit{letter-spacing:0}</style></head>
 <body>
@@ -527,7 +538,13 @@ body.ar .nav .brand,body.ar .wordmark{font-family:var(--serif)}
 </div>
 
 <section id="reelSec" style="display:none"><div class="eyebrow rv">Watch</div><h2 class="rv">Our Work</h2><div class="rule"></div><div class="reel" id="reel"></div></section>
-<section id="gallerySec" style="display:none"><div class="eyebrow rv">Gallery</div><h2 class="rv">Recent Sets</h2><div class="rule"></div><div class="gal" id="gallery"></div></section>
+<section id="gallerySec" style="display:none"><div class="eyebrow rv">Gallery</div><h2 class="rv">Recent Sets</h2><div class="rule"></div>
+<div id="smearWrap" role="region" aria-roledescription="carousel" aria-label="Recent sets" tabindex="0" hidden>
+  <canvas id="smearCanvas" aria-hidden="true"></canvas>
+  <div class="smear-arrows"><button type="button" id="smearPrev" aria-label="Previous set">&#8249;</button><button type="button" id="smearNext" aria-label="Next set">&#8250;</button></div>
+  <div class="smear-cap"><p class="c" id="smearCount" aria-live="polite"></p></div>
+</div>
+<div class="gal" id="gallery"></div></section>
 <section id="reviewsSec" style="display:none"><div class="rev-head"><div><div class="eyebrow rv">Love Notes</div><h2 class="rv">Reviews</h2></div><div class="arrows"><button type="button" id="revPrev" aria-label="Previous">&#8592;</button><button type="button" id="revNext" aria-label="Next">&#8594;</button></div></div><div id="reviews"></div><div class="revcta"><p>Been to Tena? Share your experience.</p><div class="revbtns"><button class="btn revbtn" id="revOpen" type="button">Add a review</button><a class="btn ghost" id="revGoogle" href="#" target="_blank" rel="noopener" style="display:none">Review us on Google</a></div></div></section>
 <div class="modal" id="revModal" role="dialog" aria-modal="true" aria-labelledby="revTitle"><form id="revForm">
 <h3 id="revTitle">Add a review</h3><input type="text" id="rvHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0">
@@ -1183,6 +1200,32 @@ if(lang==="ar") apply(); else btn.textContent="عربي";
   if(p) p.onclick=function(){step(-1)}; if(n) n.onclick=function(){step(1)};
 })();
 document.getElementById("creditLink").addEventListener("click",function(){var ar=document.body.classList.contains("ar");this.href="https://wa.me/201064368080?text="+encodeURIComponent(ar?"أهلاً بيري هابي! شفت موقع Nails by Tena وعايزة موقع زيه لشغلي.":"Hi Perry Happy! I saw the Nails by Tena website and I'd like a similar website for my business.")});
+</script>
+<script src="smear-carousel.js"></script>
+<script>
+/* Gallery as the smear carousel. Where WebGL2 is missing or motion is reduced, the photo grid above stays. */
+(function(){
+  try{
+    if(!window.initSmearCarousel || typeof GALLERY === "undefined" || !GALLERY.length) return;
+    var wrap=document.getElementById("smearWrap"), cv=document.getElementById("smearCanvas");
+    if(!wrap || !cv) return;
+    var items=GALLERY.map(function(g){ return {src:g[3], alt:g[2], title:""}; });
+    wrap.hidden=false;                 /* shown before measuring, so the canvas has a size */
+    var eng=null;
+    try{ eng=window.initSmearCarousel(wrap, cv, items, {
+      radius:16, depth:0.14, spacing:1.12,
+      countEl:document.getElementById("smearCount")
+    }); }catch(e){ eng=null; }
+    if(!eng){ wrap.hidden=true; return; }   /* no WebGL2 or reduced motion: keep the photo grid */
+    document.getElementById("gallery").style.display="none";
+    document.getElementById("smearPrev").onclick=function(){ eng.step(-1); };
+    document.getElementById("smearNext").onclick=function(){ eng.step(1); };
+    wrap.addEventListener("keydown",function(e){
+      if(e.key==="ArrowRight"){ e.preventDefault(); eng.step(1); }
+      if(e.key==="ArrowLeft"){ e.preventDefault(); eng.step(-1); }
+    });
+  }catch(err){ if(window.console) console.warn("carousel off:", err); }
+})();
 </script>
 </body>
 </html>
