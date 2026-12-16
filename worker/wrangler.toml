@@ -1,0 +1,7 @@
+name = "tena-estimate"
+main = "worker.js"
+compatibility_date = "2026-12-15"
+
+# The Workers AI binding the Worker reads as env.AI.
+[ai]
+binding = "AI"
