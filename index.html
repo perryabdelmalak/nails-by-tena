@@ -137,6 +137,20 @@ h2 em,h3 em{font-style:italic}
 .dopt .step{flex:0 0 auto}
 .dopt .step button{width:34px;height:34px;font-size:.95rem}
 .dopt .step span{min-width:18px;font-size:1.1rem}
+.sgrp{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--slopes);margin:14px 0 0;text-align:center}
+.sgrp:first-child{margin-top:0}
+.design{margin-top:4px}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;border:1.5px dashed rgba(216,207,188,.5);background:rgba(255,251,244,.04);padding:22px 16px;cursor:pointer;transition:.3s}
+.drop:hover,.drop:focus-within{border-color:var(--bone);background:rgba(216,207,188,.12)}
+.drop .ico{font-family:var(--serif);font-size:1.6rem;line-height:1;color:var(--bone)}
+.drop .t{font-family:var(--serif);font-size:1.1rem;color:var(--white)}
+.drop .s{font-size:.78rem;color:var(--slopes);line-height:1.45}
+.dprev{display:flex;align-items:center;gap:14px;margin-top:10px;border:1px solid rgba(216,207,188,.45);background:rgba(255,251,244,.06);padding:12px}
+.dprev img{width:64px;height:64px;object-fit:cover;border:1px solid rgba(216,207,188,.45);background:var(--black)}
+.dprev .meta{flex:1;min-width:0;text-align:start}
+.dprev .nm{font-size:.8rem;color:var(--white);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:8px}
+.dprev .chip{padding:7px 12px;font-size:.76rem}
+.design .note{font-size:.78rem;line-height:1.55;margin-top:10px;text-align:start}
 .band .note{color:var(--slopes)}
 .sect{font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--bone);margin:32px 0 14px;text-align:center}
 .chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
@@ -495,14 +509,14 @@ body.ar .nav .brand,body.ar .wordmark{font-family:var(--serif)}
   <div class="eyebrow rv">Build Your Look</div>
   <h2 class="rv">Price Calculator</h2>
   <div class="rule"></div>
-  <p class="sub">Pick your design, add a service, and watch your total update live. Every design is priced per nail, and Mix &amp; Match lets you layer more than one design on the same nail. Final price may change with nail length.</p>
+  <p class="sub">Pick your service, then the design you want, and watch your total update live. You can add a photo of the design you have in mind, and it goes with your booking. Every design is priced per nail, and Mix &amp; Match lets you layer more than one design on the same nail. Final price may change with nail length.</p>
 
   <div class="calc">
     <div class="tabs">
       <button id="tabSet" class="on">Full Set</button>
       <button id="tabMix">Mix &amp; Match</button>
     </div>
-    <div class="sect" style="margin-top:0">Choose your service (required)</div>
+    <div class="sect" style="margin-top:0">1 &middot; Choose your service (required)</div>
     <div class="pick" id="services"></div>
     <div id="brokenBox" style="display:none">
       <div class="sect">Broken nails to repair</div>
@@ -511,19 +525,36 @@ body.ar .nav .brand,body.ar .wordmark{font-family:var(--serif)}
         <div class="step"><button id="brkMinus" aria-label="Fewer broken nails">&minus;</button><span id="brkN">0</span><button id="brkPlus" aria-label="More broken nails">+</button></div>
       </div>
     </div>
-    <div class="sect">Are you a new client?</div>
+    <div class="sect">2 &middot; Are you a new client?</div>
     <div class="chips two">
       <button class="chip" id="cliReturn">Returning client</button>
       <button class="chip" id="cliNew">New client</button>
     </div>
     <div id="otherBox" style="display:none">
-      <p class="note" style="margin-top:14px">New clients with nails from another salon pay E£200 extra for removal when booking a service. Removal is included for returning clients.</p>
+      <p class="note" style="margin-top:14px">New client with nails from another salon, removal with any service: E£200. Removal is included for returning clients.</p>
       <div class="chips two" style="margin-top:10px"><button class="chip" id="otherSalon">I have nails on from another salon</button></div>
     </div>
-    <div class="sect">Nail art (optional)</div>
+    <div class="sect">3 &middot; The Collection: design gel art (optional)</div>
     <div class="hands" id="hands"></div>
     <div class="pick" id="pick"></div>
-    <div class="sect">Add-ons (optional)</div>
+    <div class="sect">4 &middot; Your design photo (optional)</div>
+    <div class="design">
+      <input type="file" id="designFile" accept="image/*" hidden>
+      <label class="drop" for="designFile" id="designDrop">
+        <span class="ico" aria-hidden="true">+</span>
+        <span class="t">Add your design photo</span>
+        <span class="s">A screenshot or a photo of the nails you want</span>
+      </label>
+      <div class="dprev" id="designPrev" style="display:none">
+        <img id="designImg" alt="Your design photo">
+        <div class="meta">
+          <div class="nm" id="designName"></div>
+          <button type="button" class="chip" id="designClear">Remove photo</button>
+        </div>
+      </div>
+      <p class="note" id="designNote">Your photo stays on your phone. This page does not upload or save it. When you tap the button below, WhatsApp opens with your quote, and you attach the photo there in the same chat. Tena looks at it and confirms the price before your appointment.</p>
+    </div>
+    <div class="sect">5 &middot; Extras (optional)</div>
     <div class="dopts" id="addons"></div>
     <div class="total">
       <small>Your estimate</small>
@@ -532,6 +563,7 @@ body.ar .nav .brand,body.ar .wordmark{font-family:var(--serif)}
       <div class="unlock" id="unlock"></div>
       <div style="height:18px"></div>
       <a class="btn" id="bookBtn" href="#" target="_blank" rel="noopener">Book this on WhatsApp</a>
+      <p class="note" id="photoHint" style="display:none;margin-top:12px">Attach your design photo in the WhatsApp chat before you send.</p>
     </div>
   </div>
 </section>
@@ -621,18 +653,23 @@ const SOCIALS = [
   ["Facebook", ""]
 ];
 const PRESS_ON_PREP = "Includes the press-on prep package: pusher, file, buffer and double sided nail glue (not thermal).";
-// Required service choice: [name, price]
+const PRESS_ON_PACK = "Pusher, file, buffer and double sided nail glue. Not thermal.";   // shown on the picker row
+// Required service choice, in Tena's order and grouping: [name, price, note?]
 const SERVICES = [
+  ["Gel Polish (One Plain Color)", 600],
+  ["Peel Off Gel (One Plain Color)", 500],
   ["Gel Extension", 950],
-  ["Gel Refill", 750],
-  ["Peel Off Gel", 500],
-  ["Gel Polish", 600],
-  ["Press-on", 400, PRESS_ON_PREP],
-  ["Removal Only", 350, "Returning client E£350, new client E£400. Removal is already included when you book any other service."]
+  ["Gel Refill (includes 2 broken nails)", 750],
+  ["Removal Only (returning client)", 350],
+  ["Removal Only (new client)", 400],
+  ["Press-on: Plain Color (includes prep package)", 400, PRESS_ON_PACK]
+];
+// Which rows sit under which heading: [heading, first index, last index]
+const SERVICE_GROUPS = [
+  ["Gel Nail Services", 0, 5],
+  ["Press-on Nails", 6, 6]
 ];
 const REMOVAL_OTHER = 200;     // extra for new clients who remove nails from another salon and book a service
-const REMOVAL_ONLY_NEW = 400;  // removal only, new client
-const REMOVAL_ONLY_RET = 350;  // removal only, returning client
 const OFFER_MIN = 750;         // orders at or above this unlock an envelope
 /* ---- MONTHLY OFFER: change this block every month. Set OFFER = null to hide it. ---- */
 const OFFER = {
@@ -835,8 +872,12 @@ $("lists2").innerHTML = group("Extra", EXTRA, "Products available for purchase."
 
 /* ---------- Calculator state ---------- */
 let mode = "set", setTier = -1, mix = TIERS.map(() => 0);
-const MAIN_NAMES = ["Removal Only (returning client)","Removal Only (new client)","New client with nails from another salon, removal with any service","Gel Polish (One Plain Color)","Peel Off Gel (One Plain Color)","Gel Extension","Gel Refill (includes 2 broken nails)"];
-const ADDON_LIST = [...PRESS_ON.filter(([n]) => !n.startsWith("Plain Color")).map(([n,p]) => ["Press-on: "+n, p]), ...GEL.filter(([n]) => !MAIN_NAMES.includes(n))];
+// Extras that add to a booking without being a service you pick first: [name, price]
+const ADDON_LIST = [
+  ["1 Nail Extension", 100],
+  ["Press-on: 1 Nail", 60],
+  ["Press-on: Clean & Refresh", 200]
+];
 const addonQty = ADDON_LIST.map(() => 0);   // how many of each add-on
 let service = -1, broken = 0, newClient = false, otherSalon = false;
 
@@ -906,12 +947,17 @@ function renderPick(){
 }
 
 function renderServices(){
-  $("services").innerHTML = SERVICES.map(([n,p,d],i) => `
-    <button class="opt ${i===service?'on':''}" data-s="${i}"><div><div class="n">${n}</div>${d?`<div class="d">${d}</div>`:""}</div><div class="p">${money(p)}</div></button>`).join("");
-  document.querySelectorAll("#services .opt").forEach(b => b.onclick = () => {
-    service = +b.dataset.s; if(SERVICES[service][0] !== "Gel Refill") broken = 0; update();
+  let html = "", lastGroup = -1;
+  SERVICES.forEach(([n,p,d],i) => {
+    const g = SERVICE_GROUPS.find(x => i >= x[1] && i <= x[2]);
+    if(g && g[1] !== lastGroup){ html += `<div class="sgrp">${g[0]}</div>`; lastGroup = g[1]; }
+    html += `<button class="opt ${i===service?'on':''}" data-s="${i}"><div><div class="n">${n}</div>${d?`<div class="d">${d}</div>`:""}</div><div class="p">${money(p)}</div></button>`;
   });
-  const isRefill = service >= 0 && SERVICES[service][0] === "Gel Refill";
+  $("services").innerHTML = html;
+  document.querySelectorAll("#services .opt").forEach(b => b.onclick = () => {
+    service = +b.dataset.s; if(SERVICES[service][0].indexOf("Gel Refill") !== 0) broken = 0; update();
+  });
+  const isRefill = service >= 0 && SERVICES[service][0].indexOf("Gel Refill") === 0;
   $("brokenBox").style.display = isRefill ? "" : "none";
   $("brkN").textContent = broken;
   $("brkMinus").disabled = broken === 0;
@@ -920,6 +966,26 @@ function renderServices(){
 }
 $("brkMinus").onclick = () => { if(broken > 0){ broken--; update(); } };
 $("brkPlus").onclick = () => { if(broken < NAILS_PER_SET){ broken++; update(); } };
+
+/* ---------- Design photo: stays on the phone, travels in the WhatsApp chat ---------- */
+let designUrl = "", designPicked = false;
+function showDesign(f){
+  if(designUrl){ URL.revokeObjectURL(designUrl); designUrl = ""; }
+  designPicked = !!f;
+  const dt = document.querySelector("#designDrop .t");
+  if(dt) dt.textContent = f ? "Change photo" : "Add your design photo";
+  if(!f){
+    $("designPrev").style.display = "none"; $("designImg").removeAttribute("src");
+    $("designName").textContent = ""; $("photoHint").style.display = "none"; return;
+  }
+  designUrl = URL.createObjectURL(f);
+  $("designImg").src = designUrl;
+  $("designName").textContent = f.name || "Your photo";
+  $("designPrev").style.display = "flex";
+  $("photoHint").style.display = "";
+}
+$("designFile").onchange = e => { const f = e.target.files && e.target.files[0]; showDesign(f || null); update(); };
+$("designClear").onclick = () => { $("designFile").value = ""; showDesign(null); update(); };
 
 function update(){
   renderServices();
@@ -939,16 +1005,16 @@ function update(){
 
   // Build the lines and total
   const lines = []; let total = 0;
+  const removalOnly = service >= 0 && SERVICES[service][0].indexOf("Removal Only") === 0;
   if(service >= 0){
-    let [sn,sp] = SERVICES[service]; if(sn === "Removal Only") sp = newClient ? REMOVAL_ONLY_NEW : REMOVAL_ONLY_RET;
-    lines.push(`Service: ${sn}${newClient ? " (new client)" : ""}: ${money(sp)}`); total += sp;
-    if(sn === "Gel Refill"){
+    const sn = SERVICES[service][0], sp = SERVICES[service][1];
+    lines.push(`Service: ${sn}${(newClient && !removalOnly) ? " (new client)" : ""}: ${money(sp)}`); total += sp;
+    if(sn.indexOf("Gel Refill") === 0){
       const extra = Math.max(0, broken - REFILL_INCLUDED);
       if(broken) lines.push(`Broken nails: ${broken} (${REFILL_INCLUDED} included)` + (extra ? `, ${extra} extra x ${money(EXTRA_BROKEN)}: ${money(extra*EXTRA_BROKEN)}` : ""));
       total += extra * EXTRA_BROKEN;
     }
   }
-  const removalOnly = service >= 0 && SERVICES[service][0] === "Removal Only";
   if(newClient && otherSalon && !removalOnly){ lines.push(`New client, removing nails from another salon: +${money(REMOVAL_OTHER)}`); total += REMOVAL_OTHER; }
   else if(newClient && !removalOnly){ lines.push("New client"); }
   if(mode === "set"){
@@ -960,6 +1026,7 @@ function update(){
       lines.push(`${TIERS[i].label} ${TIERS[i].name} x${c} nail${c>1?"s":""}: ${money(cost)}`);
     }});
   }
+  if(designPicked) lines.push("Design photo: I'll attach it in the chat");
   renderAddons();
   ADDON_LIST.forEach(([n,p],i) => {
     const q = addonQty[i]; if(!q) return;
@@ -980,7 +1047,7 @@ function update(){
   // WhatsApp link with prefilled message
   const btn = $("bookBtn");
   $("cliReturn").classList.toggle("on", !newClient); $("cliNew").classList.toggle("on", newClient);
-  $("otherBox").style.display = (newClient && !(service >= 0 && SERVICES[service][0] === "Removal Only")) ? "" : "none";
+  $("otherBox").style.display = (newClient && !removalOnly) ? "" : "none";
   $("otherSalon").classList.toggle("on", otherSalon);
   if(service >= 0){
     const msg = `Hi Tena! I'd like to book:\n\n${lines.map(l => "• "+l).join("\n")}\n\nEstimated total: ${money(total)}\n\nI understand cancellations need 24 hours notice (otherwise a E£200 fee applies on my next visit).\n\nWhen are you available?`;
@@ -1133,6 +1200,26 @@ function tr(t){
 }
 Object.assign(AR,{"Been to Tena? Share your experience.": "زرتي تينا؟ شاركينا تجربتك.", "Review us on Google": "قيّمينا على جوجل", "Add a review": "ضيفي تقييم", "Prices": "الأسعار", "Build your total": "احسبي إجمالي طلبك", "FAQ": "أسئلة شائعة", "Book": "احجزي", "Scroll": "اسحبي", "Gel": "جل", "Extensions": "إكستنشن", "Nail Art": "نيل آرت", "Press-ons": "بريس أون", "The Studio": "الاستوديو", "Nails as": "الأظافر", "art": "فن", ", made to last.": "، بتدوم.", "Clean tools, careful detail and a high shine finish. Every set is shaped for your hands, in New Cairo.": "أدوات نضيفة، اهتمام بالتفاصيل، ولمعة عالية. كل طقم بيتشكل على إيديكي، في القاهرة الجديدة."});
 Object.assign(AR,{
+ "1 · Choose your service (required)": "1 · اختاري الخدمة (مطلوب)",
+ "2 · Are you a new client?": "2 · إنتِ عميلة جديدة؟",
+ "3 · Nail art (optional)": "3 · نيل آرت (اختياري)",
+ "4 · Your design photo (optional)": "4 · صورة الديزاين (اختياري)",
+ "5 · Add-ons (optional)": "5 · إضافات (اختياري)",
+ "Add your design photo": "ضيفي صورة الديزاين",
+ "A screenshot or a photo of the nails you want": "سكرين شوت أو صورة للضوافر اللي عايزاها",
+ "Remove photo": "شيلة الصورة",
+ "Change photo": "تغيير الصورة",
+ "Press-on: Plain Color (includes prep package)": "برس أون: لون سادة (بيشمل باكدج التجهيز)",
+ "Pusher, file, buffer and double sided nail glue. Not thermal.": "بوشير، فايل، بافر وغراء ضوافر وش وضهر. (مش ثيرمال)",
+ "Press-on: 1 Nail": "برس أون: ضفر واحد",
+ "Press-on: Clean & Refresh": "برس أون: تنضيف وتجديد",
+ "3 · The Collection: design gel art (optional)": "3 · الكولكشن: ديزاين جل آرت (اختياري)",
+ "5 · Extras (optional)": "5 · إضافات (اختياري)",
+ "New client with nails from another salon, removal with any service: E£200. Removal is included for returning clients.": "عميلة جديدة بضوافر من صالون تاني، إزالة مع أي خدمة: 200 جنيه. الإزالة مشمولة للعميلات القديمة.",
+ "Your photo stays on your phone. This page does not upload or save it. When you tap the button below, WhatsApp opens with your quote, and you attach the photo there in the same chat. Tena looks at it and confirms the price before your appointment.": "الصورة بتفضل على تليفونك. الصفحة دي مش بترفعها ولا بتخزنها. لما تدوسي على الزر تحت، واتساب هيفتح ومعاه تفاصيل طلبك، وانتي تضيفي الصورة هناك في نفس الشات. تينا هتشوفها وتأكد السعر قبل الميعاد.",
+ "Attach your design photo in the WhatsApp chat before you send.": "ضيفي صورة الديزاين في شات واتساب قبل ما تبعتيه.",
+ "Design photo: I'll attach it in the chat": "صورة الديزاين: هبعتها هنا في الشات",
+ "Pick your service, then the design you want, and watch your total update live. You can add a photo of the design you have in mind, and it goes with your booking. Every design is priced per nail, and Mix & Match lets you layer more than one design on the same nail. Final price may change with nail length.": "اختاري الخدمة، وبعدها الديزاين اللي عايزاه، وشوفي الإجمالي بيتغير قدامك. تقدري تضيفي صورة للديزاين اللي في دماغك، وهتروح مع حجزك. كل ديزاين سعره للضفر، وميكس آند ماتش بيخليكي تحطي أكتر من ديزاين على نفس الضفر. السعر النهائي ممكن يتغير حسب طول الضوافر.",
  "Not in this set": "مش في السيت ده",
  "Count each design once for every nail it goes on. Two designs can share the same nail, so the numbers can add up past 10.": "احسبي كل ديزاين مرة لكل ضفر بيتحط عليه. ممكن ديزاينين يبقوا على نفس الضفر، فالأرقام ممكن توصل لأكتر من 10.",
  "Pick your design, add a service, and watch your total update live. Every design is priced per nail, and Mix & Match lets you layer more than one design on the same nail. Final price may change with nail length.": "اختاري الديزاين وضيفي الخدمة وشوفي الإجمالي بيتغير قدامك. كل ديزاين سعره للضفر، وميكس آند ماتش بيخليكي تحطي أكتر من ديزاين على نفس الضفر. السعر النهائي ممكن يتغير حسب طول الضوافر.",
@@ -1169,6 +1256,7 @@ function fixLinks(){
       if(l.indexOf("• ")===0) return "• "+M(tr(l.slice(2)));
       var m=l.match(/^Estimated total: (E£[\d,]+)$/); if(m) return "الإجمالي التقريبي: "+M(m[1]);
       if(l.indexOf("I understand cancellations")===0) return "فاهمة إن الإلغاء لازم يكون قبلها بـ 24 ساعة (غير كده بيتحسب 200 جنيه في زيارتي الجاية).";
+      if(l==="Design photo: I'll attach it in the chat") return "صورة الديزاين: هبعتها هنا في الشات";
       if(l==="When are you available?") return "إيه المواعيد المتاحة؟";
       return l; }).join("\n");
     var nu=uu.origin+uu.pathname+"?text="+encodeURIComponent(out);
