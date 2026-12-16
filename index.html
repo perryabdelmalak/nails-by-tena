@@ -1566,6 +1566,21 @@ document.getElementById("creditLink").addEventListener("click",function(){var ar
   }
 
   var last=null;
+  /* The model is not allowed to talk about the service: the client picked it.
+     Any sentence that does is dropped before the client sees it. */
+  function scrubNote(txt){
+    if(!txt) return "";
+    var words=["gel polish","peel off","peel-off","extension","refill","removal","press-on","press on","service",
+               "خدمة","بوليش","بيل أوف","إكستنشن","ريفيل","إزالة","برس أون"];
+    var parts=txt.match(/[^.!?]+[.!?]*/g) || [txt];
+    var keep=[];
+    for(var i=0;i<parts.length;i++){
+      var p=parts[i], lp=p.toLowerCase(), hit=false;
+      for(var j=0;j<words.length;j++){ if(lp.indexOf(words[j])>=0){ hit=true; break; } }
+      if(!hit && p.trim()) keep.push(p.trim());
+    }
+    return keep.join(" ").trim();
+  }
   function render(data){
     last=data;
     outLabel.textContent = photo ? T("Estimate from your photo","تقدير من صورتك") : T("Estimate from your words","تقدير من كلامك");
@@ -1574,7 +1589,8 @@ document.getElementById("creditLink").addEventListener("click",function(){var ar
     amtEl.classList.remove("pop"); void amtEl.offsetWidth; amtEl.classList.add("pop");
     linesEl.innerHTML=m.lines.map(function(l){ return "<li>"+l+"</li>"; }).join("");
     var noteBits=[];
-    if(data.note) noteBits.push(data.note);
+    var keepNote=scrubNote(data.note);
+    if(keepNote) noteBits.push(keepNote);
     if(aiService>=0 && m.lines.length<=1) noteBits.push(T("No design in that, so this is your service only. Add the design you want and try again.","مفيش ديزاين في كلامك، فده سعر الخدمة بس. اكتبي الديزاين اللي عايزاه وجربي تاني."));
     m.notes.forEach(function(n){ noteBits.push(n); });
     if(data.dropped && data.dropped.length){
