@@ -541,6 +541,9 @@ body.ar .nav .brand,body.ar .wordmark{font-family:var(--serif)}
     <div class="aieyebrow" id="aiEyebrow">No calculator, just words</div>
     <h3 id="aiTitle">Not sure what to pick? Just tell me.</h3>
     <p class="aiintro" id="aiIntro">Type what you want the way you would say it, in English or Arabic. Add a photo of the design if you have one. You get an estimate, and Tena confirms the final price before your appointment.</p>
+    <div class="sect" id="aiSect" style="margin-top:24px">What are you booking?</div>
+    <div class="pick" id="aiServices"></div>
+    <p class="note" id="aiHint" style="margin-top:10px"></p>
     <label class="srin" for="aiText">Describe what you want</label>
     <textarea id="aiText" rows="3" maxlength="500" placeholder="e.g. gel extension, French tips on all ten, chrome on two, a small 3D bow on one"></textarea>
     <div class="airow">
@@ -1397,7 +1400,9 @@ document.getElementById("creditLink").addEventListener("click",function(){var ar
       outLabel=document.getElementById("aiOutLabel"), discEl=document.getElementById("aiDisc"),
       eyeEl=document.getElementById("aiEyebrow"), titleEl=document.getElementById("aiTitle"),
       introEl=document.getElementById("aiIntro"), dropT=document.getElementById("aiDropT"),
-      dropS=document.getElementById("aiDropS");
+      dropS=document.getElementById("aiDropS"),
+      aiSectEl=document.getElementById("aiSect"), aiSvcEl=document.getElementById("aiServices"),
+      aiHint=document.getElementById("aiHint");
 
   var isAr=function(){ return document.documentElement.dir==="rtl"; };
   var T=function(en,ar){ return isAr()?ar:en; };
@@ -1416,7 +1421,9 @@ document.getElementById("creditLink").addEventListener("click",function(){var ar
     "Custom Art & 3D":"كستوم آرت و3D",
     "1 Nail Extension":"إكستنشن لضفر واحد",
     "Press-on: 1 Nail":"برس أون لضفر واحد",
-    "Press-on: Clean & Refresh":"برس أون: تنظيف وتجديد"
+    "Press-on: Clean & Refresh":"برس أون: تنظيف وتجديد",
+    "Gel Nail Services":"خدمات الجل",
+    "Press-on Nails":"برس أون"
   };
   var label=function(n){ return (isAr() && AR_NAME[n]) ? AR_NAME[n] : n; };
 
@@ -1433,6 +1440,33 @@ document.getElementById("creditLink").addEventListener("click",function(){var ar
     };
   }
 
+  /* ---- the client picks the service. The model never does. ---- */
+  var aiService=-1;
+  function renderAiServices(){
+    var html="", last=-1;
+    SERVICES.forEach(function(sv,i){
+      var g=null,j;
+      for(j=0;j<SERVICE_GROUPS.length;j++){ if(i>=SERVICE_GROUPS[j][1] && i<=SERVICE_GROUPS[j][2]) g=SERVICE_GROUPS[j]; }
+      if(g && g[1]!==last){ html+='<div class="sgrp">'+label(g[0])+'</div>'; last=g[1]; }
+      html+='<button type="button" class="opt'+(i===aiService?' on':'')+'" data-s="'+i+'"><div><div class="n">'+label(sv[0])+'</div>'+(sv[2]?'<div class="d">'+sv[2]+'</div>':'')+'</div><div class="p">'+cash(sv[1])+'</div></button>';
+    });
+    aiSvcEl.innerHTML=html;
+    Array.prototype.forEach.call(aiSvcEl.querySelectorAll(".opt"),function(b){
+      b.onclick=function(){ aiService=+b.dataset.s; renderAiServices(); refreshGate(); };
+    });
+  }
+  function refreshGate(){
+    if(!ESTIMATE_API) return;
+    var ok=aiService>=0;
+    goEl.disabled=!ok;
+    aiHint.textContent = ok ? "" : T("Pick your service first","اختاري الخدمة الأول");
+  }
+  function syncFromCalculator(){
+    try{
+      if(aiService<0 && typeof service==="number" && service>=0){ aiService=service; renderAiServices(); refreshGate(); }
+    }catch(e){}
+  }
+
   /* ---- static labels, in both languages ---- */
   var LBL=[
     [eyeEl,"No calculator, just words","من غير حاسبة، قوليها بكلامك"],
@@ -1442,6 +1476,7 @@ document.getElementById("creditLink").addEventListener("click",function(){var ar
     [dropT,"Add a design photo","ضيفي صورة الديزاين"],
     [dropS,"Optional. A screenshot or a photo of the nails you want","اختياري. سكرين شوت أو صورة للضوافر اللي عايزاها"],
     [clearEl,"Remove photo","امسحي الصورة"],
+    [aiSectEl,"What are you booking?","بتحجزي إيه؟"],
     [goEl,"Get my estimate","احسبي تقدير السعر"],
     [outLabel,"Estimate from your words","تقدير من كلامك"],
     [bookEl,"Send this to Tena on WhatsApp","ابعتي ده لتينا على واتساب"],
@@ -1455,6 +1490,8 @@ document.getElementById("creditLink").addEventListener("click",function(){var ar
       "مثلاً: جل إكستنشن، فرنش على العشرة، كروم على ضفرين، وفيون صغير 3D على ضفر واحد");
     if(!ESTIMATE_API){ statusEl.textContent = T("Coming soon. The estimate helper is not live yet, so use the calculator below to build your total.",
       "قريباً. المساعد ده لسه مش شغال، استخدمي الحاسبة تحت لمعرفة الإجمالي."); }
+    renderAiServices();
+    refreshGate();
     if(last) render(last);
   }
 
@@ -1489,18 +1526,16 @@ document.getElementById("creditLink").addEventListener("click",function(){var ar
   /* ---- the maths, from the items the Worker returns ---- */
   function compute(items){
     var P=pricing(), lines=[], total=0, notes=[];
-    var svc=null,i;
-    for(i=0;i<items.length;i++){ if(items[i].kind==="service"){ svc=items[i]; break; } }
-    var svcName="";
-    if(svc){ for(i=0;i<P.services.length;i++){ if(P.services[i].id===svc.id) svcName=P.services[i].name; } }
+    var svcName = aiService>=0 ? SERVICES[aiService][0] : "";
     var hasRefill = svcName.indexOf("Gel Refill")===0;
+    if(aiService>=0){
+      lines.push(T("Service","خدمة")+": "+label(SERVICES[aiService][0])+": "+cash(SERVICES[aiService][1]));
+      total+=SERVICES[aiService][1];
+    }
     items.forEach(function(it){
       var o=null,i;
-      if(it.kind==="service"){
-        for(i=0;i<P.services.length;i++) if(P.services[i].id===it.id) o=P.services[i];
-        if(!o) return; total+=o.price;
-        lines.push(T("Service","خدمة")+": "+label(o.name)+": "+cash(o.price));
-      } else if(it.kind==="tier_full"){
+      if(it.kind==="service"){ return; }   /* the model never sets the service */
+      if(it.kind==="tier_full"){
         for(i=0;i<P.tiers.length;i++) if(P.tiers[i].id===it.id) o=P.tiers[i];
         if(!o) return; total+=o.full;
         lines.push(label(o.name)+T(", full set","، سيت كامل")+": "+cash(o.full));
@@ -1533,12 +1568,14 @@ document.getElementById("creditLink").addEventListener("click",function(){var ar
   var last=null;
   function render(data){
     last=data;
+    outLabel.textContent = photo ? T("Estimate from your photo","تقدير من صورتك") : T("Estimate from your words","تقدير من كلامك");
     var m=compute(data.items||[]);
     amtEl.textContent=cash(m.total);
     amtEl.classList.remove("pop"); void amtEl.offsetWidth; amtEl.classList.add("pop");
     linesEl.innerHTML=m.lines.map(function(l){ return "<li>"+l+"</li>"; }).join("");
     var noteBits=[];
     if(data.note) noteBits.push(data.note);
+    if(aiService>=0 && m.lines.length<=1) noteBits.push(T("No design in that, so this is your service only. Add the design you want and try again.","مفيش ديزاين في كلامك، فده سعر الخدمة بس. اكتبي الديزاين اللي عايزاه وجربي تاني."));
     m.notes.forEach(function(n){ noteBits.push(n); });
     if(data.dropped && data.dropped.length){
       noteBits.push(T("Not on Tena's price list, so not counted: ","مش في قائمة أسعار تينا، فمش محسوب: ")+data.dropped.join(", "));
@@ -1580,22 +1617,27 @@ document.getElementById("creditLink").addEventListener("click",function(){var ar
   var busy=false;
   function ask(){
     if(busy||!ESTIMATE_API) return;
+    if(aiService<0){ refreshGate(); return; }
     var text=textEl.value.trim();
     if(!text && !photo){ fail("empty"); return; }
     busy=true; goEl.disabled=true; statusEl.className="aistatus";
     statusEl.textContent=T("Working out your estimate...","بحسب التقدير...");
     outEl.style.display="none";
-    var body={text:text,pricing:pricing(),locale:isAr()?"ar":"en"};
+    var body={text:text,pricing:pricing(),locale:isAr()?"ar":"en",service:"svc-"+aiService};
     if(photo) body.image=photo.dataUrl;
     fetch(ESTIMATE_API.replace(/\/$/,"")+"/estimate",{
       method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify(body)
     }).then(function(r){ return r.json().catch(function(){ return {ok:false,error:"model_error"}; }); })
       .then(function(j){
-        busy=false; goEl.disabled=false;
-        if(j && j.ok){ statusEl.className="aistatus"; statusEl.textContent=""; render(j); }
-        else { fail((j&&j.error)||"model_error"); }
+        busy=false;
+        if(j && j.ok){ statusEl.className="aistatus"; statusEl.textContent=""; refreshGate(); render(j); }
+        else if(j && j.error==="no_match" && aiService>=0){
+          statusEl.className="aistatus"; statusEl.textContent=""; refreshGate();
+          render({items:[],note:"",confidence:1,dropped:(j.dropped||[])});
+        }
+        else { refreshGate(); fail((j&&j.error)||"model_error"); }
       })
-      .catch(function(){ busy=false; goEl.disabled=false; fail("model_error"); });
+      .catch(function(){ busy=false; refreshGate(); fail("model_error"); });
   }
   goEl.onclick=ask;
   textEl.addEventListener("keydown",function(e){ if((e.metaKey||e.ctrlKey)&&e.key==="Enter") ask(); });
@@ -1605,11 +1647,16 @@ document.getElementById("creditLink").addEventListener("click",function(){var ar
   if(lb) lb.addEventListener("click",function(){ setTimeout(function(){ applyLang(); },0); });
 
   function setReady(on){
-    goEl.disabled=!on; textEl.disabled=!on; fileEl.disabled=!on;
+    textEl.disabled=!on; fileEl.disabled=!on;
     dropEl.style.opacity=on?"":"0.55"; dropEl.style.pointerEvents=on?"":"none";
+    if(!on){ goEl.disabled=true; aiHint.textContent=""; }
+    refreshGate();
   }
   applyLang();
   setReady(!!ESTIMATE_API);
+  syncFromCalculator();
+  panel.addEventListener("focusin", syncFromCalculator);
+  panel.addEventListener("pointerdown", syncFromCalculator);
   /* switch-on point: /estimate.json, {"api":"https://<worker>.workers.dev"} */
   if(!ESTIMATE_API){
     fetch("estimate.json",{cache:"no-store"}).then(function(r){ return r.json(); }).then(function(c){
