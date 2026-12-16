@@ -1604,8 +1604,20 @@ document.getElementById("creditLink").addEventListener("click",function(){var ar
   var lb=document.getElementById("langBtn");
   if(lb) lb.addEventListener("click",function(){ setTimeout(function(){ applyLang(); },0); });
 
+  function setReady(on){
+    goEl.disabled=!on; textEl.disabled=!on; fileEl.disabled=!on;
+    dropEl.style.opacity=on?"":"0.55"; dropEl.style.pointerEvents=on?"":"none";
+  }
   applyLang();
-  if(!ESTIMATE_API){ goEl.disabled=true; textEl.disabled=true; fileEl.disabled=true; dropEl.style.opacity=".55"; dropEl.style.pointerEvents="none"; }
+  setReady(!!ESTIMATE_API);
+  /* switch-on point: /estimate.json, {"api":"https://<worker>.workers.dev"} */
+  if(!ESTIMATE_API){
+    fetch("estimate.json",{cache:"no-store"}).then(function(r){ return r.json(); }).then(function(c){
+      if(c && typeof c.api==="string" && c.api.indexOf("https://")===0){
+        ESTIMATE_API=c.api; setReady(true); statusEl.className="aistatus"; statusEl.textContent="";
+      }
+    }).catch(function(){});
+  }
 })();
 </script>
 </body>
