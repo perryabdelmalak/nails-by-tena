@@ -452,7 +452,30 @@ body.ar .nav .brand,body.ar .wordmark{font-family:var(--serif)}
 .smear-arrows button:hover{background:rgba(21,20,15,.78)}
 @media(max-width:560px){#smearWrap{height:min(72vh,460px)}.smear-arrows button{width:36px;height:36px;font-size:1.1rem}}
 </style>
-<style>footer p.credit{margin:34px 0 0;font-size:.72rem;letter-spacing:.06em;opacity:.6}footer p.credit a,footer p.credit a:visited{color:#cfc6b6!important;text-decoration:none!important;border-bottom:1px solid rgba(207,198,182,.35)}footer p.credit a:hover{opacity:1}body.ar footer p.credit{letter-spacing:0}</style></head>
+<style>footer p.credit{margin:34px 0 0;font-size:.72rem;letter-spacing:.06em;opacity:.6}footer p.credit a,footer p.credit a:visited{color:#cfc6b6!important;text-decoration:none!important;border-bottom:1px solid rgba(207,198,182,.35)}footer p.credit a:hover{opacity:1}body.ar footer p.credit{letter-spacing:0}
+/* ============ NATURAL-LANGUAGE ESTIMATE ============ */
+.ai{margin:34px 0 8px;border:1px solid rgba(216,207,188,.35);background:rgba(255,251,244,.03);padding:26px 20px}
+.ai .aieyebrow{font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--bone);text-align:center}
+.ai h3{font-family:var(--serif);font-size:1.75rem;line-height:1.2;margin:10px 0 12px;color:var(--white);text-align:center}
+.ai .aiintro{font-size:.86rem;color:var(--slopes);line-height:1.6;text-align:center;margin:0 auto;max-width:44ch}
+.ai textarea{width:100%;box-sizing:border-box;margin-top:18px;padding:14px;border:1px solid rgba(216,207,188,.45);background:rgba(17,18,13,.55);color:var(--white);font:400 .95rem var(--sans);line-height:1.55;min-height:96px;resize:vertical}
+.ai textarea::placeholder{color:rgba(179,183,186,.75)}
+.ai textarea:focus-visible{outline:2px solid var(--bone);outline-offset:2px}
+.ai textarea[disabled]{opacity:.6}
+.ai .airow{margin-top:12px}
+.ai .drop{padding:16px 14px}
+.ai .drop .t{font-size:1rem}
+.ai #aiGo{display:block;width:100%;margin-top:18px;background:var(--bone);color:var(--black);font-size:.8rem}
+.ai #aiGo:hover{background:var(--white)}
+.ai #aiGo[disabled]{opacity:.45;pointer-events:none}
+.ai .aistatus{font-size:.82rem;color:var(--slopes);text-align:center;margin-top:12px;line-height:1.5;min-height:1px}
+.ai .aistatus.bad{color:#E8B4A0}
+.ai .total{margin-top:22px;text-align:center}
+.ai .total ul li{line-height:1.5;margin-bottom:4px}
+.ai .total .ainote{font-size:.8rem;color:var(--olive);font-style:italic;margin-top:14px;line-height:1.5}
+.ai .total .aidisc{font-size:.76rem;color:var(--muted);margin-top:12px;line-height:1.5}
+.ai .badge{display:inline-block;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--bone);border:1px solid rgba(216,207,188,.55);padding:5px 10px;margin-bottom:10px}
+</style></head>
 <body>
 <nav class="nav" id="nav"><a class="brand" href="#top">Nails <em>by</em> Tena</a><div class="links"><a href="#prices">Prices</a><a href="#calculator">Build your total</a><a href="#reviewsSec">Reviews</a><a href="#faq">FAQ</a></div><a class="navbook" id="navBook" href="#" target="_blank" rel="noopener">Book</a></nav>
 
@@ -513,6 +536,40 @@ body.ar .nav .brand,body.ar .wordmark{font-family:var(--serif)}
   <div class="rule"></div>
   <p class="sub">Pick your service, then the design you want, and watch your total update live. You can add a photo of the design you have in mind, and it goes with your booking. Every design is priced per nail, and Mix &amp; Match lets you layer more than one design on the same nail. Final price may change with nail length.</p>
 
+
+  <div class="ai" id="aiPanel">
+    <div class="aieyebrow" id="aiEyebrow">No calculator, just words</div>
+    <h3 id="aiTitle">Not sure what to pick? Just tell me.</h3>
+    <p class="aiintro" id="aiIntro">Type what you want the way you would say it, in English or Arabic. Add a photo of the design if you have one. You get an estimate, and Tena confirms the final price before your appointment.</p>
+    <label class="srin" for="aiText">Describe what you want</label>
+    <textarea id="aiText" rows="3" maxlength="500" placeholder="e.g. gel extension, French tips on all ten, chrome on two, a small 3D bow on one"></textarea>
+    <div class="airow">
+      <input type="file" id="aiFile" accept="image/*" class="srin">
+      <label class="drop" for="aiFile" id="aiDrop">
+        <span class="ico" aria-hidden="true">+</span>
+        <span class="t" id="aiDropT">Add a design photo</span>
+        <span class="s" id="aiDropS">Optional. A screenshot or a photo of the nails you want</span>
+      </label>
+      <div class="dprev" id="aiPrev" style="display:none">
+        <img id="aiImg" alt="Your design photo">
+        <div class="meta">
+          <div class="nm" id="aiName"></div>
+          <button type="button" class="chip" id="aiClear">Remove photo</button>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="btn" id="aiGo">Get my estimate</button>
+    <p class="aistatus" id="aiStatus" role="status" aria-live="polite"></p>
+    <div class="total" id="aiOut" style="display:none">
+      <small id="aiOutLabel">Estimate from your words</small>
+      <div class="amt" id="aiAmt">E£0</div>
+      <ul id="aiLines"></ul>
+      <p class="ainote" id="aiNote" style="display:none"></p>
+      <div style="height:18px"></div>
+      <a class="btn" id="aiBook" href="#" target="_blank" rel="noopener">Send this to Tena on WhatsApp</a>
+      <p class="aidisc" id="aiDisc">An estimate, not a final price. Tena looks at your design and confirms before your appointment.</p>
+    </div>
+  </div>
   <div class="calc">
     <div class="tabs">
       <button id="tabSet" class="on">Full Set</button>
@@ -1315,6 +1372,240 @@ document.getElementById("creditLink").addEventListener("click",function(){var ar
       if(e.key==="ArrowLeft"){ e.preventDefault(); eng.step(-1); }
     });
   }catch(err){ if(window.console) console.warn("carousel off:", err); }
+})();
+</script>
+
+<script>
+/* =====================================================================
+   Natural-language estimate.
+   The Worker holds the Workers AI binding and maps the client's words
+   (and an optional photo) onto ids from the price list below. This page
+   does every calculation. Prices are never sent back by the model.
+   Set ESTIMATE_API to the Worker URL to switch it on.
+   ===================================================================== */
+(function(){
+  var ESTIMATE_API = "";   // e.g. "https://tena-estimate.example.workers.dev"
+
+  var panel=document.getElementById("aiPanel"); if(!panel) return;
+  var textEl=document.getElementById("aiText"), fileEl=document.getElementById("aiFile"),
+      prevEl=document.getElementById("aiPrev"), imgEl=document.getElementById("aiImg"),
+      nameEl=document.getElementById("aiName"), clearEl=document.getElementById("aiClear"),
+      goEl=document.getElementById("aiGo"), statusEl=document.getElementById("aiStatus"),
+      outEl=document.getElementById("aiOut"), amtEl=document.getElementById("aiAmt"),
+      linesEl=document.getElementById("aiLines"), noteEl=document.getElementById("aiNote"),
+      bookEl=document.getElementById("aiBook"), dropEl=document.getElementById("aiDrop"),
+      outLabel=document.getElementById("aiOutLabel"), discEl=document.getElementById("aiDisc"),
+      eyeEl=document.getElementById("aiEyebrow"), titleEl=document.getElementById("aiTitle"),
+      introEl=document.getElementById("aiIntro"), dropT=document.getElementById("aiDropT"),
+      dropS=document.getElementById("aiDropS");
+
+  var isAr=function(){ return document.documentElement.dir==="rtl"; };
+  var T=function(en,ar){ return isAr()?ar:en; };
+  var cash=function(n){ return isAr() ? n.toLocaleString("en-US")+" جنيه" : money(n); };
+
+  var AR_NAME={
+    "Gel Polish (One Plain Color)":"جل بوليش (لون واحد سادة)",
+    "Peel Off Gel (One Plain Color)":"بيل أوف جل (لون واحد سادة)",
+    "Gel Extension":"جل إكستنشن",
+    "Gel Refill (includes 2 broken nails)":"ريفيل (بما فيه ضفرين مكسورين)",
+    "Removal Only (returning client)":"إزالة بس (عميلة قديمة)",
+    "Removal Only (new client)":"إزالة بس (عميلة جديدة)",
+    "Press-on: Plain Color (includes prep package)":"برس أون: لون سادة (بمعاه باكدج التحضير)",
+    "Classic Finishes":"كلاسيك فينشز",
+    "French & Aurora":"فرنش وأورورا",
+    "Custom Art & 3D":"كستوم آرت و3D",
+    "1 Nail Extension":"إكستنشن لضفر واحد",
+    "Press-on: 1 Nail":"برس أون لضفر واحد",
+    "Press-on: Clean & Refresh":"برس أون: تنظيف وتجديد"
+  };
+  var label=function(n){ return (isAr() && AR_NAME[n]) ? AR_NAME[n] : n; };
+
+  /* ---- the price list, read from the same data the page renders ---- */
+  function pricing(){
+    return {
+      services: SERVICES.map(function(s,i){ return {id:"svc-"+i, name:s[0], price:s[1]}; }),
+      tiers: TIERS.map(function(t,i){ return {id:"tier-"+i, name:t.name, styles:t.styles, full:t.full, per:t.per}; }),
+      extras: ADDON_LIST.map(function(a,i){ return {id:"addon-"+i, name:a[0], price:a[1]}; }),
+      refillIncluded: REFILL_INCLUDED,
+      brokenPrice: EXTRA_BROKEN,
+      removalOther: REMOVAL_OTHER,
+      nailsPerSet: NAILS_PER_SET
+    };
+  }
+
+  /* ---- static labels, in both languages ---- */
+  var LBL=[
+    [eyeEl,"No calculator, just words","من غير حاسبة، قوليها بكلامك"],
+    [titleEl,"Not sure what to pick? Just tell me.","مش عارفة تختاري إيه؟ قوليلي وأنا أحسبها."],
+    [introEl,"Type what you want the way you would say it, in English or Arabic. Add a photo of the design if you have one. You get an estimate, and Tena confirms the final price before your appointment.",
+      "اكتبي اللي عايزاه بطريقتك، بالعربي أو الإنجليزي. ولو عندك صورة للديزاين ضيفيها. هتاخدي تقدير للسعر، وتينا تأكد السعر النهائي قبل الميعاد."],
+    [dropT,"Add a design photo","ضيفي صورة الديزاين"],
+    [dropS,"Optional. A screenshot or a photo of the nails you want","اختياري. سكرين شوت أو صورة للضوافر اللي عايزاها"],
+    [clearEl,"Remove photo","امسحي الصورة"],
+    [goEl,"Get my estimate","احسبي تقدير السعر"],
+    [outLabel,"Estimate from your words","تقدير من كلامك"],
+    [bookEl,"Send this to Tena on WhatsApp","ابعتي ده لتينا على واتساب"],
+    [discEl,"An estimate, not a final price. Tena looks at your design and confirms before your appointment.",
+      "ده تقدير، مش السعر النهائي. تينا تبص على الديزاين وتأكد السعر قبل الميعاد."]
+  ];
+  function applyLang(){
+    var i=0;
+    for(i=0;i<LBL.length;i++){ if(LBL[i][0]) LBL[i][0].textContent = T(LBL[i][1],LBL[i][2]); }
+    textEl.placeholder = T("e.g. gel extension, French tips on all ten, chrome on two, a small 3D bow on one",
+      "مثلاً: جل إكستنشن، فرنش على العشرة، كروم على ضفرين، وفيون صغير 3D على ضفر واحد");
+    if(!ESTIMATE_API){ statusEl.textContent = T("Coming soon. The estimate helper is not live yet, so use the calculator below to build your total.",
+      "قريباً. المساعد ده لسه مش شغال، استخدمي الحاسبة تحت لمعرفة الإجمالي."); }
+    if(last) render(last);
+  }
+
+  /* ---- photo: shrink on the phone before sending ---- */
+  var photo=null;
+  function readPhoto(file){
+    return new Promise(function(res,rej){
+      var url=URL.createObjectURL(file), img=new Image();
+      img.onload=function(){
+        var max=1000, w=img.width, h=img.height, k=Math.min(1,max/Math.max(w,h));
+        var c=document.createElement("canvas"); c.width=Math.round(w*k); c.height=Math.round(h*k);
+        c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+        URL.revokeObjectURL(url);
+        res(c.toDataURL("image/jpeg",0.82));
+      };
+      img.onerror=function(){ URL.revokeObjectURL(url); rej(new Error("photo")); };
+      img.src=url;
+    });
+  }
+  fileEl.onchange=function(){
+    var f=fileEl.files && fileEl.files[0]; if(!f) return;
+    readPhoto(f).then(function(dataUrl){
+      photo={dataUrl:dataUrl, name:f.name};
+      imgEl.src=dataUrl; nameEl.textContent=f.name; prevEl.style.display="flex"; dropEl.style.display="none";
+    }).catch(function(){
+      photo=null; fileEl.value=""; statusEl.className="aistatus bad";
+      statusEl.textContent=T("That photo could not be read. Try another one.","الصورة دي مش مقروءة. جربي صورة تانية.");
+    });
+  };
+  clearEl.onclick=function(){ photo=null; fileEl.value=""; imgEl.removeAttribute("src"); prevEl.style.display="none"; dropEl.style.display="flex"; };
+
+  /* ---- the maths, from the items the Worker returns ---- */
+  function compute(items){
+    var P=pricing(), lines=[], total=0, notes=[];
+    var svc=null,i;
+    for(i=0;i<items.length;i++){ if(items[i].kind==="service"){ svc=items[i]; break; } }
+    var svcName="";
+    if(svc){ for(i=0;i<P.services.length;i++){ if(P.services[i].id===svc.id) svcName=P.services[i].name; } }
+    var hasRefill = svcName.indexOf("Gel Refill")===0;
+    items.forEach(function(it){
+      var o=null,i;
+      if(it.kind==="service"){
+        for(i=0;i<P.services.length;i++) if(P.services[i].id===it.id) o=P.services[i];
+        if(!o) return; total+=o.price;
+        lines.push(T("Service","خدمة")+": "+label(o.name)+": "+cash(o.price));
+      } else if(it.kind==="tier_full"){
+        for(i=0;i<P.tiers.length;i++) if(P.tiers[i].id===it.id) o=P.tiers[i];
+        if(!o) return; total+=o.full;
+        lines.push(label(o.name)+T(", full set","، سيت كامل")+": "+cash(o.full));
+      } else if(it.kind==="tier_nails"){
+        for(i=0;i<P.tiers.length;i++) if(P.tiers[i].id===it.id) o=P.tiers[i];
+        if(!o) return;
+        var cost = it.qty>=P.nailsPerSet ? o.full : it.qty*o.per; total+=cost;
+        lines.push(label(o.name)+" x"+it.qty+" "+T(it.qty>1?"nails":"nail","ضفر")+": "+cash(cost));
+      } else if(it.kind==="extra"){
+        for(i=0;i<P.extras.length;i++) if(P.extras[i].id===it.id) o=P.extras[i];
+        if(!o) return;
+        var ec=o.price*it.qty; total+=ec;
+        lines.push(it.qty>1 ? label(o.name)+" x"+it.qty+": "+cash(ec) : label(o.name)+": "+cash(o.price));
+      } else if(it.kind==="broken_nails"){
+        var extra=Math.max(0,it.qty-P.refillIncluded);
+        if(hasRefill && extra){
+          total+=extra*P.brokenPrice;
+          lines.push(T("Broken nails","ضوافر مكسورة")+": "+it.qty+" ("+P.refillIncluded+" "+T("included","مشمولة")+"), "+extra+" x "+cash(P.brokenPrice)+": "+cash(extra*P.brokenPrice));
+        } else if(!hasRefill){
+          notes.push(T("Broken nails: Tena will confirm the repair price, a refill includes 2.","الضوافر المكسورة: تينا تأكد سعر التصليح، والريفيل بيمشي معاه ضفرين."));
+        }
+      } else if(it.kind==="other_salon_removal"){
+        total+=P.removalOther;
+        lines.push(T("New client, nails from another salon, removal with a service","عميلة جديدة، ضوافر من صالون تاني، إزالة مع خدمة")+": +"+cash(P.removalOther));
+      }
+    });
+    return {lines:lines,total:total,notes:notes};
+  }
+
+  var last=null;
+  function render(data){
+    last=data;
+    var m=compute(data.items||[]);
+    amtEl.textContent=cash(m.total);
+    amtEl.classList.remove("pop"); void amtEl.offsetWidth; amtEl.classList.add("pop");
+    linesEl.innerHTML=m.lines.map(function(l){ return "<li>"+l+"</li>"; }).join("");
+    var noteBits=[];
+    if(data.note) noteBits.push(data.note);
+    m.notes.forEach(function(n){ noteBits.push(n); });
+    if(data.dropped && data.dropped.length){
+      noteBits.push(T("Not on Tena's price list, so not counted: ","مش في قائمة أسعار تينا، فمش محسوب: ")+data.dropped.join(", "));
+    }
+    if(data.confidence!==undefined && data.confidence<0.55){
+      noteBits.push(T("I am not fully sure I read that right. Check the lines, or tell me again.","مش متأكدة إني فهمت صح. راجعي السطور، أو قوليها تاني."));
+    }
+    if(photo) noteBits.push(T("Design photo: I'll attach it in the chat","صورة الديزاين: هبعتها هنا في الشات"));
+    noteEl.style.display = noteBits.length ? "" : "none";
+    noteEl.textContent = noteBits.join(" ");
+    outEl.style.display="";
+
+    var msg = (isAr()
+      ? "أهلاً تينا! عايزة أحجز:\n\n"+m.lines.map(function(l){return "• "+l;}).join("\n")+"\n\nالإجمالي التقريبي: "+cash(m.total)+"\n\nاللي طلبته: \""+textEl.value.trim()+"\"\n\nفاهمة إن الإلغاء لازم يكون قبلها بـ 24 ساعة (غير كده بيتحسب 200 جنيه في زيارتي الجاية).\n\nإيه المواعيد المتاحة؟"
+      : "Hi Tena! I'd like to book:\n\n"+m.lines.map(function(l){return "• "+l;}).join("\n")+"\n\nEstimated total: "+money(m.total)+"\n\nI described what I want: \""+textEl.value.trim()+"\"\n\nI understand cancellations need 24 hours notice (otherwise a E£200 fee applies on my next visit).\n\nWhen are you available?");
+    bookEl.href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg);
+  }
+
+  var ERR={
+    quota:[ "The estimate helper has used today's free limit. Use the calculator below, or message Tena on WhatsApp.",
+            "المساعد وصل للحد المجاني بتاع النهاردة. استخدمي الحاسبة تحت، أو كلمي تينا على واتساب." ],
+    busy:[ "Lots of requests right now. Wait a minute and try again.",
+           "في طلبات كتير دلوقتي. استني دقيقة وجربي تاني." ],
+    no_match:[ "I could not match that to Tena's price list. Name the service and the design, or use the calculator below.",
+               "مش قادرة أطابق اللي كتبتيه مع قائمة أسعار تينا. اكتبي الخدمة والديزاين، أو استخدمي الحاسبة تحت." ],
+    unreadable:[ "I could not read that. Try saying it another way, or use the calculator below.",
+                 "مش قادرة أفهم ده. جربي تقوليها بطريقة تانية، أو استخدمي الحاسبة تحت." ],
+    model_error:[ "The estimate helper is not answering right now. Use the calculator below, or message Tena on WhatsApp.",
+                  "المساعد مش بيرد دلوقتي. استخدمي الحاسبة تحت، أو كلمي تينا على واتساب." ],
+    too_large:[ "That photo is too big. Try a smaller one.", "الصورة كبيرة أوي. جربي صورة أصغر." ],
+    empty:[ "Tell me what you want, or add a photo.", "اكتبي اللي عايزاه، أو ضيفي صورة." ]
+  };
+  function fail(code){
+    var m=ERR[code]||ERR.model_error;
+    statusEl.className="aistatus bad";
+    statusEl.textContent=T(m[0],m[1]);
+  }
+
+  var busy=false;
+  function ask(){
+    if(busy||!ESTIMATE_API) return;
+    var text=textEl.value.trim();
+    if(!text && !photo){ fail("empty"); return; }
+    busy=true; goEl.disabled=true; statusEl.className="aistatus";
+    statusEl.textContent=T("Working out your estimate...","بحسب التقدير...");
+    outEl.style.display="none";
+    var body={text:text,pricing:pricing(),locale:isAr()?"ar":"en"};
+    if(photo) body.image=photo.dataUrl;
+    fetch(ESTIMATE_API.replace(/\/$/,"")+"/estimate",{
+      method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify(body)
+    }).then(function(r){ return r.json().catch(function(){ return {ok:false,error:"model_error"}; }); })
+      .then(function(j){
+        busy=false; goEl.disabled=false;
+        if(j && j.ok){ statusEl.className="aistatus"; statusEl.textContent=""; render(j); }
+        else { fail((j&&j.error)||"model_error"); }
+      })
+      .catch(function(){ busy=false; goEl.disabled=false; fail("model_error"); });
+  }
+  goEl.onclick=ask;
+  textEl.addEventListener("keydown",function(e){ if((e.metaKey||e.ctrlKey)&&e.key==="Enter") ask(); });
+
+  /* re-render in the new language when the page toggle is used */
+  var lb=document.getElementById("langBtn");
+  if(lb) lb.addEventListener("click",function(){ setTimeout(function(){ applyLang(); },0); });
+
+  applyLang();
+  if(!ESTIMATE_API){ goEl.disabled=true; textEl.disabled=true; fileEl.disabled=true; dropEl.style.opacity=".55"; dropEl.style.pointerEvents="none"; }
 })();
 </script>
 </body>
