@@ -1612,6 +1612,34 @@ document.getElementById("creditLink").addEventListener("click",function(){var ar
     }
     return keep.join(" ").trim();
   }
+  function firstSentence(t){
+    var m=String(t).match(/[^.!?؟]+[.!?؟]?/);
+    return m ? m[0].trim() : "";
+  }
+  function stripPerson(t){
+    return t
+      .replace(/^\s*(the\s+)?(client|user|customer)\s+(wants|want|is asking for|asks for|requested|requests|said|says)\s*:?\s*/i,"")
+      .replace(/^\s*(the\s+)?(client|user|customer)\s*:\s*/i,"")
+      .replace(/^\s*(ال)?(عميلة|عميل)\s+(عايزة|عايز|محتاجة|محتاج|طالبة|طالب|طلبت|طلب)\s+/,"")
+      .replace(/^\s*(ال)?(عميلة|عميل)\s*:\s*/,"");
+  }
+  function capSentence(t,n){
+    if(t.length<=n) return t.replace(/[.!?؟]+$/,"").trim();
+    var cut=t.slice(0,n), sp=cut.lastIndexOf(" ");
+    if(sp>40) cut=cut.slice(0,sp);
+    cut=cut.replace(/[,;:\-–—\s]+$/,"").trim();
+    cut=cut.replace(/[\s,]+(and|or|but|with|for|the|a|an|of|to|in|on|at|و|أو|لكن|مع)$/i,"").trim();
+    return cut;
+  }
+  function cleanNote(txt){
+    if(!txt) return "";
+    var t=firstSentence(scrubNote(txt));
+    t=stripPerson(t);
+    t=capSentence(t,140);
+    if(!t) return "";
+    if(/^[a-z]/.test(t)) t=t.charAt(0).toUpperCase()+t.slice(1);
+    return t;
+  }
   function render(data){
     last=data;
     outLabel.textContent = photo ? T("Estimate from your photo","تقدير من صورتك") : T("Estimate from your words","تقدير من كلامك");
@@ -1620,7 +1648,7 @@ document.getElementById("creditLink").addEventListener("click",function(){var ar
     amtEl.classList.remove("pop"); void amtEl.offsetWidth; amtEl.classList.add("pop");
     linesEl.innerHTML=m.lines.map(function(l){ return "<li>"+l+"</li>"; }).join("");
     var noteBits=[];
-    var keepNote=scrubNote(data.note);
+    var keepNote=cleanNote(data.note);
     if(keepNote) noteBits.push(keepNote);
     if(aiService>=0 && m.lines.length<=1) noteBits.push(T("No design in that, so this is your service only. Add the design you want and try again.","مفيش ديزاين في كلامك، فده سعر الخدمة بس. اكتبي الديزاين اللي عايزاه وجربي تاني."));
     m.notes.forEach(function(n){ noteBits.push(n); });
@@ -1633,8 +1661,15 @@ document.getElementById("creditLink").addEventListener("click",function(){var ar
     if(photo) noteBits.push(canSharePhoto()
       ? T("Design photo: it goes with this message when you tap send.","صورة الديزاين: بتروح مع الرسالة لما تدوسي إرسال.")
       : T("Design photo: this browser cannot attach it for you. After the chat opens, attach the photo to the message before you send.","صورة الديزاين: المتصفح ده مش بيقدر يرفقها لوحده. بعد ما الشات يفتح، ضيفي الصورة للرسالة قبل ما تبعتيها."));
-    noteEl.style.display = noteBits.length ? "" : "none";
-    noteEl.textContent = noteBits.join(" ");
+    var sentences=[];
+    for(var bi=0;bi<noteBits.length;bi++){
+      var b=String(noteBits[bi]||"").trim();
+      if(!b) continue;
+      if(!/[.!?؟]$/.test(b)) b+=".";
+      sentences.push(b);
+    }
+    noteEl.style.display = sentences.length ? "" : "none";
+    noteEl.textContent = sentences.join(" ");
     outEl.style.display="";
 
     var msg = (isAr()
