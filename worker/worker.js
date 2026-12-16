@@ -99,7 +99,7 @@ function cleanPricing(p) {
 
 const egp = (n) => "E£" + n;
 
-function buildPrompt(pricing, text, hasImage, locale) {
+function buildPrompt(pricing, text, hasImage, locale, serviceId) {
   const L = [];
   L.push("PRICE LIST. Use these ids exactly. Nothing else exists.");
   L.push("services (pick at most one, qty 1):");
@@ -114,6 +114,15 @@ function buildPrompt(pricing, text, hasImage, locale) {
     L.push("extras (priced each):");
     pricing.extras.forEach((e) => L.push(`- ${e.id} | ${e.name} | ${egp(e.price)}`));
   }
+  const chosen = pricing.services.find((s) => s.id === serviceId) || null;
+  L.push("");
+  L.push("THE SERVICE IS NOT YOUR JOB.");
+  if (chosen) {
+    L.push(`The client already chose their service on the page: ${chosen.name} (${chosen.id}). The page adds that line itself.`);
+  } else {
+    L.push("The client chooses their service on the page. The page adds that line itself.");
+  }
+  L.push('Never output an item of kind "service". Map only the design tiers, extras and broken-nail repairs.');
   L.push("");
   L.push("SPECIAL RULES");
   L.push(`- A Gel Refill includes ${pricing.refillIncluded} broken nails. Each broken nail after that costs ${egp(pricing.brokenPrice)}. Use kind "broken_nails" with id "broken" and qty = number of broken nails, only when the client mentions broken nails or a refill.`);
@@ -122,8 +131,7 @@ function buildPrompt(pricing, text, hasImage, locale) {
   L.push("HOW TO MAP");
   L.push('- A design on all nails, or "a full set" of that design: kind "tier_full", qty 1.');
   L.push('- A design on some nails ("chrome on two", "french on the ring fingers"): kind "tier_nails", qty = number of nails.');
-  L.push('- If the client names a service (gel polish, peel off, gel extension, refill, press-on, removal only) add one item of kind "service" with that id.');
-  L.push("- If the client names no service at all, leave the service out and say so in the note.");
+  L.push("- If the client names a service in their words, ignore it: the page already has the service they chose.");
   L.push('- If the client asks for something the list does not have (acrylic, pedicure, hair, lashes), do not add an item. Put a short entry in "dropped".');
   L.push("- Never output prices, totals or arithmetic.");
   if (hasImage) {
@@ -160,7 +168,6 @@ function extractJson(raw) {
 }
 
 function validateItems(parsed, pricing) {
-  const svcIds = new Set(pricing.services.map((s) => s.id));
   const tierIds = new Set(pricing.tiers.map((t) => t.id));
   const extraIds = new Set(pricing.extras.map((e) => e.id));
   const items = [];
@@ -173,7 +180,7 @@ function validateItems(parsed, pricing) {
     const id = String(raw.id || "");
     let qty = intIn(raw.qty, 0, 20, 1);
     if (KINDS.indexOf(kind) < 0) { dropped.push(id || kind || "unreadable item"); continue; }
-    if (kind === "service" && !svcIds.has(id)) { dropped.push(id); continue; }
+    if (kind === "service") { dropped.push(id || "service"); continue; }
     if ((kind === "tier_full" || kind === "tier_nails") && !tierIds.has(id)) { dropped.push(id); continue; }
     if (kind === "extra" && !extraIds.has(id)) { dropped.push(id); continue; }
     if (kind === "broken_nails" && id !== "broken") { dropped.push(id); continue; }
@@ -313,11 +320,12 @@ export default {
     let image = typeof body.image === "string" && body.image.startsWith("data:image/") ? body.image : "";
     if (image.length > MAX_IMAGE_CHARS) image = "";
     const locale = body.locale === "ar" ? "ar" : "en";
+    const serviceId = typeof body.service === "string" ? body.service : "";
     const pricing = cleanPricing(body.pricing);
     if (!pricing) return json({ ok: false, error: "bad_pricing", message: "The price list did not arrive. Reload the page and try again." }, 400, headers);
     if (!text && !image) return json({ ok: false, error: "empty", message: "Tell me what you want, or add a photo." }, 400, headers);
 
-    const prompt = buildPrompt(pricing, text, !!image, locale);
+    const prompt = buildPrompt(pricing, text, !!image, locale, serviceId);
     const bytes = image ? dataUrlToBytes(image) : null;
     const started = Date.now();
     let out;
@@ -349,7 +357,8 @@ export default {
     }
 
     const clean = validateItems(parsed, pricing);
-    if (!clean.items.length) {
+    const chosen = pricing.services.find((s) => s.id === serviceId) || null;
+    if (!clean.items.length && !chosen) {
       return json({
         ok: false,
         error: "no_match",
@@ -364,6 +373,7 @@ export default {
       note: clean.note,
       confidence: clean.confidence,
       dropped: clean.dropped,
+      service: chosen ? chosen.id : null,
       model: MODEL,
       ms: Date.now() - started,
     }, 200, headers);
