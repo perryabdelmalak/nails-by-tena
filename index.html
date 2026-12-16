@@ -137,6 +137,8 @@ h2 em,h3 em{font-style:italic}
 .dopt .step{flex:0 0 auto}
 .dopt .step button{width:34px;height:34px;font-size:.95rem}
 .dopt .step span{min-width:18px;font-size:1.1rem}
+.srin{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#designFile:focus-visible+.drop{border-color:var(--bone);background:rgba(216,207,188,.12);outline:2px solid var(--bone);outline-offset:2px}
 .sgrp{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--slopes);margin:14px 0 0;text-align:center}
 .sgrp:first-child{margin-top:0}
 .design{margin-top:4px}
@@ -539,7 +541,7 @@ body.ar .nav .brand,body.ar .wordmark{font-family:var(--serif)}
     <div class="pick" id="pick"></div>
     <div class="sect">4 &middot; Your design photo (optional)</div>
     <div class="design">
-      <input type="file" id="designFile" accept="image/*" hidden>
+      <input type="file" id="designFile" accept="image/*" class="srin">
       <label class="drop" for="designFile" id="designDrop">
         <span class="ico" aria-hidden="true">+</span>
         <span class="t">Add your design photo</span>
